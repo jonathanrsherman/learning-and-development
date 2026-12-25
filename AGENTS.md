@@ -6,6 +6,7 @@ Study apps, notes and case studies for certifications and interviews.
 - `study-apps/`: single-file web apps. Open them in a browser, there is nothing to build.
 - `notes/`: study notes and handoffs.
 - `case-studies/`: finished training design work.
+- `daily-news-briefing/`: the Daily News Briefing skill, page template, checker and saved editions. Jonathan asked for this skill to live here, so this is its only copy.
 
 
 ## Writing style
