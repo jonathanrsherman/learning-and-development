@@ -5,7 +5,7 @@
  "cover": {
   "section": "world",
   "headline": "Christmas truce starts under strain",
-  "deck": "The big missile raids over Ukraine have stopped for 48 hours. Along the front line, each side says the other is still shooting.",
+  "deck": "The big missile raids over Ukraine have stopped for 48 hours, but each side says the other is still shooting.",
   "lines": [
    {
     "section": "ai",
@@ -28,813 +28,300 @@
  "sections": [
   {
    "key": "world",
-   "lead": {
-    "headline": "Christmas truce in Ukraine starts under strain",
-    "deck": "A United States brokered 48 hour pause has stopped the big missile raids, but Kyiv and Moscow each say the other kept shooting along the front.",
-    "body": [
-     "The first of three holiday truces between Russia and Ukraine took hold late Wednesday, hours after Russian strikes killed at least 17 people. It runs until late on Christmas Day. Two more 48 hour pauses are planned, one over New Year and one around Orthodox Christmas in early January.",
-     "By Thursday both sides were trading accusations. Ukraine's military counted more than 100 Russian breaches, and officials in Kramatorsk said a strike cut the city's power. Russia's Defense Ministry said Ukraine had launched 337 drones. Neither set of claims has been independently verified. President Zelenskyy did say that long range missile and drone raids had stopped, and President Putin called the breaches minor.",
-     "American military staff in Europe are monitoring compliance, with intelligence officers from both countries reporting to the same group. European leaders want one unbroken truce through January 8. The Kremlin says an extension has not been discussed."
-    ],
-    "pull": "The long range raids stopped, but the shooting along the front line did not.",
-    "why": "A pause that holds would ease pressure on European energy, budgets and advertising markets, while the flood of unverified claims from both sides shows why checking sources matters in any AI assisted news or content work.",
-    "sources": [
-     {
+   "articles": [
+    {
+     "headline": "Christmas truce in Ukraine starts under strain",
+     "sub": "A US brokered pause stops the big missile raids",
+     "text": "Kyiv and Moscow each say the other kept shooting along the front. The 48 hour truce runs until late on Christmas Day.",
+     "source": {
       "name": "Al Jazeera",
       "url": "https://www.aljazeera.com/news/2026/12/24/russia-ukraine-begin-christmas-ceasefire-after-a-day-of-deadly-strikes"
-     },
-     {
-      "name": "AP via PBS NewsHour",
-      "url": "https://www.pbs.org/newshour/world/russia-and-ukraine-accuse-each-other-of-violating-2-day-christmas-ceasefire"
-     },
-     {
-      "name": "Kyiv Independent",
-      "url": "https://kyivindependent.com/trumps-christmas-ceasefire-faces-1st-day-violations-as-ukraine-reports-russian-attacks/"
      }
-    ]
-   },
-   "briefs": [
-    {
-     "headline": "Bomber kills 27 at funeral in Pakistan",
-     "text": "A suicide bomber struck funeral prayers in the Khyber district of northwest Pakistan on Thursday, killing at least 27 people and wounding dozens. Police blamed the Pakistani Taliban. The group denied it and condemned the attack.",
-     "sources": [
-      {
-       "name": "Dawn",
-       "url": "https://www.dawn.com/news/2053455/at-least-27-killed-37-injured-in-suicide-attack-during-funeral-prayers-in-kps-khyber"
-      },
-      {
-       "name": "Al Jazeera",
-       "url": "https://www.aljazeera.com/news/2026/12/24/bomb-kills-at-least-10-people-at-funeral-ceremony-in-northwestern-pakistan"
-      }
-     ]
     },
     {
-     "headline": "Storm snarls Christmas Eve travel across the US",
-     "text": "Heavy rain and high wind hit the East Coast after blizzard conditions in the Midwest. Al Jazeera counted at least 13,000 flight delays since Wednesday and more than 250,000 customers without power. All three New York area airports had ground stops.",
-     "sources": [
-      {
-       "name": "Al Jazeera",
-       "url": "https://www.aljazeera.com/news/2026/12/24/raging-storm-leaves-more-than-250000-us-homes-powerless-before-christmas"
-      },
-      {
-       "name": "Good Morning America",
-       "url": "https://www.goodmorningamerica.com/news/story/holiday-christmas-forecast-snow-northeast-midwest-rain-139142805"
-      },
-      {
-       "name": "Fox Weather",
-       "url": "https://www.foxweather.com/weather-news/deadly-christmas-week-storm-targets-35-states-snow-severe-storms-tornado-flooding"
-      }
-     ]
+     "headline": "Storm snarls Christmas Eve travel",
+     "sub": "Rain, wind and blizzards hit much of the US",
+     "text": "Al Jazeera counted at least 13,000 flight delays since Wednesday and more than 250,000 customers without power. All three New York area airports had ground stops.",
+     "source": {
+      "name": "Al Jazeera",
+      "url": "https://www.aljazeera.com/news/2026/12/24/raging-storm-leaves-more-than-250000-us-homes-powerless-before-christmas"
+     }
     },
     {
-     "headline": "Peru mudslide toll climbs to at least 61",
-     "text": "Officials raised the death toll from Monday's mudslide in the Puno region to at least 61, with about 60 people missing. It hit two buses and destroyed 19 homes. President Keiko Fujimori canceled a US trip to lead the response.",
-     "sources": [
-      {
-       "name": "AFP via IOL",
-       "url": "https://iol.co.za/news/world/2026-12-24-at-least-61-dead-and-60-missing-after-devastating-mudslide-in-southeastern-peru/"
-      },
-      {
-       "name": "El Comercio",
-       "url": "https://elcomercio.pe/peru/puno/puno-huaico-de-gran-magnitud-en-san-gaban-arrastra-buses-y-combis-y-deja-muertos-y-desaparecidos-ultimas-noticia/"
-      }
-     ]
-    },
-    {
-     "headline": "New York subway records 11th homicide of the year",
-     "text": "The city medical examiner ruled this week that a man punched at a Brooklyn station in November was a homicide victim, the subway's 11th in the 2026 count. Two of those cases began in 2025. Extra officers now patrol the system.",
-     "sources": [
-      {
-       "name": "amNewYork",
-       "url": "https://www.amny.com/news/subway-crime-punch-killed-man-manhattan-jacky-liang/"
-      },
-      {
-       "name": "New York Daily News via Yahoo",
-       "url": "https://www.yahoo.com/news/us/articles/man-punched-nyc-subway-station-233900147.html"
-      }
-     ]
-    }
-   ],
-   "voices": [
-    {
-     "who": "Fredrik Wesslau, European Council on Foreign Relations",
-     "where": "Al Jazeera",
-     "text": "Wesslau doubts the truce will last. He argues that most earlier pauses failed because the Russian president gains nothing from peace, and he sees no sign that this one is different.",
-     "url": "https://www.aljazeera.com/news/2026/12/24/russia-ukraine-ceasefire-begins-history-suggests-these-deals-rarely-hold"
+     "headline": "New York subway records 11th homicide",
+     "sub": "Extra officers now patrol the system",
+     "text": "The medical examiner ruled this week that a man punched at a Brooklyn station in November was a homicide victim. Two of the 2026 cases began in 2025.",
+     "source": {
+      "name": "amNewYork",
+      "url": "https://www.amny.com/news/subway-crime-punch-killed-man-manhattan-jacky-liang/"
+     }
     }
    ]
   },
   {
    "key": "politics",
-   "lead": {
-    "headline": "Deadlocked UN turns to a caretaker chief",
-    "deck": "Catherine Pollard of Guyana will run the United Nations for two months after the Security Council failed to agree on a successor to António Guterres.",
-    "body": [
-     "The General Assembly approved Pollard by acclamation on Wednesday and she took the oath at once. The veteran UN official, now its management chief, serves from January 1 to February 28. She will be the first woman to lead the organization in its 81 year history.",
-     "The stopgap follows 11 rounds of informal voting since July. None of the final seven candidates won the backing of all five permanent members: China, France, Russia, the United Kingdom and the United States. The UN has not faced a gap like this since 1961. A council resolution bars Pollard from being considered for the permanent post.",
-     "The council's makeup shifts on January 1, when five elected members leave and five join, which could change the count. The Assembly's president called the arrangement a one time measure and urged the council to put forward a name well before the end of February."
-    ],
-    "pull": "Eleven rounds of voting produced no name that all five permanent members could accept.",
-    "why": "The UN hosts much of the global debate on AI rules and copyright, so a caretaker at the top may slow new commitments that ad groups, labels and governments have been watching for.",
-    "sources": [
-     {
+   "articles": [
+    {
+     "headline": "Deadlocked UN turns to a caretaker chief",
+     "sub": "Catherine Pollard of Guyana takes over for two months",
+     "text": "The Security Council failed to agree on a successor to António Guterres after 11 rounds of voting. Pollard serves from January 1 to February 28.",
+     "source": {
       "name": "Al Jazeera",
       "url": "https://www.aljazeera.com/news/2026/12/23/catherine-pollard-sworn-in-as-interim-un-chief-amid-leadership-deadlock"
-     },
-     {
-      "name": "Xinhua",
-      "url": "https://english.news.cn/20261224/a80ed781eb5a4e0dbce2dc0c1d9b3a5c/c.html"
-     },
-     {
-      "name": "Al Jazeera explainer",
-      "url": "https://www.aljazeera.com/news/2026/12/22/who-is-catherine-pollard-the-interim-un-chief-and-what-happens-next"
      }
-    ]
-   },
-   "briefs": [
-    {
-     "headline": "Trump signs first full farm bill since 2018",
-     "text": "President Trump signed a five year farm law on Wednesday after lopsided votes in both chambers. It allows year round sales of higher ethanol gasoline and delays by two years a rule making some states share food stamp costs.",
-     "sources": [
-      {
-       "name": "Agri-Pulse",
-       "url": "https://www.agri-pulse.com/articles/25694-farm-bill-signed-into-law"
-      },
-      {
-       "name": "Quartz",
-       "url": "https://qz.com/trump-signs-farm-bill-year-round-e15-snap-delay-122326"
-      }
-     ]
     },
     {
-     "headline": "Justice Department faces deadline on Epstein records",
-     "text": "A new law, passed over President Trump's veto, gave the Justice Department until Thursday to show Representative Robert Garcia unredacted Epstein files. Attorney General Todd Blanche says parts of the law are unconstitutional. We found no confirmed report of what was delivered.",
-     "sources": [
-      {
-       "name": "NewsNation via Yahoo",
-       "url": "https://yahoo.com/news/politics/articles/justice-department-faces-christmas-eve-154546560.html"
-      },
-      {
-       "name": "Latin Times",
-       "url": "https://www.latintimes.com/epstein-files-justice-department-has-one-day-show-democrat-what-it-holds-trump-603351"
-      },
-      {
-       "name": "PBS NewsHour",
-       "url": "https://www.pbs.org/newshour/politics/epstein-files-bill-becomes-law-after-senate-and-house-swiftly-override-trumps-veto"
-      }
-     ]
+     "headline": "Trump signs first full farm bill since 2018",
+     "sub": "The five year law passed both chambers easily",
+     "text": "It allows year round sales of higher ethanol gasoline. It also delays by two years a rule making some states share food stamp costs.",
+     "source": {
+      "name": "Agri-Pulse",
+      "url": "https://www.agri-pulse.com/articles/25694-farm-bill-signed-into-law"
+     }
     },
     {
      "headline": "New York extends pause on large data centers",
-     "text": "Governor Kathy Hochul signed a compromise late Wednesday that carries the state's pause on big data centers through 2027. A leading business lobby says it hurts competitiveness, while some environmental groups say it was weakened. Lawmakers still must approve amendments.",
-     "sources": [
-      {
-       "name": "WRVO",
-       "url": "https://www.wrvo.org/2026-12-24/ny-gov-hochul-cuts-deal-to-sign-data-center-moratorium-bill"
-      },
-      {
-       "name": "Governor's office",
-       "url": "https://www.governor.ny.gov/news/governor-hochul-signs-nations-strongest-data-center-protections-law"
-      },
-      {
-       "name": "Gizmodo",
-       "url": "https://gizmodo.com/hochul-signs-one-of-nations-most-stringent-data-center-regulations-into-law-2000856660"
-      }
-     ]
-    },
-    {
-     "headline": "South Korea's parliament stalls over chief justice",
-     "text": "The impeachment of Chief Justice Cho Hee-dae has frozen year end bills. The ruling Democratic Party says he failed his duties during the 2024 martial law crisis. The opposition is boycotting, and students rallied against the move on Wednesday night.",
-     "sources": [
-      {
-       "name": "Al Jazeera",
-       "url": "https://www.aljazeera.com/news/2026/12/24/south-korean-students-protest-against-chief-justices-impeachment"
-      },
-      {
-       "name": "Financial News Korea",
-       "url": "https://en.fnnews.com/news/202612241552017661"
-      }
-     ]
+     "sub": "Governor Hochul signs a compromise through 2027",
+     "text": "A leading business lobby says it hurts competitiveness, while some environmental groups say it was weakened. Lawmakers still must approve amendments.",
+     "source": {
+      "name": "WRVO",
+      "url": "https://www.wrvo.org/2026-12-24/ny-gov-hochul-cuts-deal-to-sign-data-center-moratorium-bill"
+     }
     }
-   ],
-   "voices": []
+   ]
   },
   {
    "key": "economy",
-   "lead": {
-    "headline": "US and China extend trade truce to July",
-    "deck": "Washington and Beijing bought six more months of tariff calm, even as Congress sent the president a chip export bill that China has vowed to answer.",
-    "body": [
-     "The United States and China will keep their trade truce in place until July 10, 2027, instead of letting it lapse on January 10. Treasury Secretary Scott Bessent and Trade Representative Jamieson Greer announced the extension on Wednesday, and China's commerce ministry confirmed it on Thursday.",
-     "The deal keeps higher American tariffs frozen and Chinese limits on rare earth exports on hold. It does not cover export controls or AI chips, a senior US official said, and both governments must still publish the formal notices.",
-     "That gap matters. Congress passed a bill this week tightening limits on advanced AI chip sales to China, with no votes against. President Trump said on Thursday that he would sign it, though he warned it could cause many problems. Beijing has promised countermeasures, and it is reported to be weighing wider limits on rare earths. Talks on a longer agreement continue."
-    ],
-    "pull": "The truce caps tariffs but leaves the fight over AI chips wide open.",
-    "why": "Tariff costs for global clients look steadier through midyear, while the chip dispute could still move AI computing prices, equipment supply and the wider diplomatic mood.",
-    "sources": [
-     {
+   "articles": [
+    {
+     "headline": "US and China extend trade truce to July",
+     "sub": "Tariffs stay frozen for six more months",
+     "text": "The deal leaves out AI chips and export controls. China has promised to answer a chip bill that Congress passed this week.",
+     "source": {
       "name": "The Next Web",
       "url": "https://thenextweb.com/news/us-china-trade-truce-july-2027-chip-bill"
-     },
-     {
-      "name": "Supply Chain Dive",
-      "url": "https://www.supplychaindive.com/news/us-china-extend-trade-truce-by-six-months-as-talks-continue/886770/"
-     },
-     {
-      "name": "Axios",
-      "url": "https://www.axios.com/2026/12/24/trump-chip-export-control-veto-nvidia"
      }
-    ]
-   },
-   "briefs": [
+    },
     {
      "headline": "Wall Street climbs in short holiday session",
-     "text": "The S&P 500 rose 0.71 percent to about 7,431 on Thursday and the Nasdaq Composite gained 0.63 percent to 25,187.15. The Dow added 0.86 percent. Trade relief helped. US markets reopen on Monday, December 28.",
-     "sources": [
-      {
-       "name": "The Motley Fool",
-       "url": "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-stocks-keep-climbing-as-easing-trade-tensions-fuel-a-santa-claus-rally/"
-      },
-      {
-       "name": "StockTitan",
-       "url": "https://stocktitan.net/articles/stock-market-today-live-december-24-2026"
-      }
-     ]
+     "sub": "Trade relief lifts all three main indexes",
+     "text": "The S&P 500 rose 0.71 percent on Thursday and the Nasdaq gained 0.63 percent. US markets reopen on Monday, December 28.",
+     "source": {
+      "name": "The Motley Fool",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-stocks-keep-climbing-as-easing-trade-tensions-fuel-a-santa-claus-rally/"
+     }
     },
     {
      "headline": "Layoffs stay near their lowest since 1969",
-     "text": "New US jobless claims held at 181,000 last week, below the 190,000 economists expected, Wednesday's report showed. The four week average fell to 184,500, its lowest since 1969. Hiring looks weaker: payrolls shrank by 6,000 in November.",
-     "sources": [
-      {
-       "name": "DPA via Yahoo Finance",
-       "url": "https://finance.yahoo.com/economy/articles/us-weekly-jobless-claims-unexpectedly-151835892.html"
-      },
-      {
-       "name": "Stock Analysis",
-       "url": "https://stockanalysis.com/news/jobless-claims-december-23-2026/"
-      }
-     ]
-    },
-    {
-     "headline": "Imperial Brands leans toward $38.5 billion takeover",
-     "text": "The British tobacco group said Thursday it is inclined to back a fifth and final offer from Altria and Japan Tobacco, worth 40 pounds a share. Japan Tobacco would take the US business. The bidders have until January 15 to commit.",
-     "sources": [
-      {
-       "name": "Yahoo Finance",
-       "url": "https://finance.yahoo.com/markets/stocks/articles/imperial-brands-minded-recommend-fifth-084001190.html"
-      },
-      {
-       "name": "WKZO",
-       "url": "https://wkzo.com/2026/12/24/imperial-provisionally-backs-final-38-5-billion-altria-japan-tobacco-offer/"
-      }
-     ]
-    },
-    {
-     "headline": "Tokyo prices rise at fastest pace since 2025",
-     "text": "Core consumer prices in Japan's capital rose 3.1 percent in December from a year earlier, driven by energy, Reuters reports. That supports more rate increases by the Bank of Japan, which lifted its policy rate to 1.5 percent on December 18.",
-     "sources": [
-      {
-       "name": "Reuters via Investing.com",
-       "url": "https://www.investing.com/news/economy-news/core-inflation-in-japans-capital-accelerates-cements-case-for-more-boj-hikes-5104047"
-      },
-      {
-       "name": "Hurriyet Daily News",
-       "url": "https://www.hurriyetdailynews.com/amp/bank-of-japan-hikes-key-interest-rate-to-31-year-high-230707"
-      }
-     ]
-    }
-   ],
-   "voices": [
-    {
-     "who": "Mohamed El-Erian",
-     "where": "Sozzi Unleashed, Yahoo Finance",
-     "text": "The economist argues that the Federal Reserve is stuck fighting inflation with interest rates alone, which hurts housing most. Lower government borrowing would work better, he says, but he does not expect Washington to deliver it in 2027.",
-     "url": "https://finance.yahoo.com/markets/article/el-erian-the-fed-could-get-stuck-cleaning-up-more-of-washingtons-mess-in-2027-132915734.html"
+     "sub": "Hiring still looks weak",
+     "text": "New US jobless claims held at 181,000 last week, below the 190,000 economists expected. Payrolls shrank by 6,000 in November.",
+     "source": {
+      "name": "DPA via Yahoo Finance",
+      "url": "https://finance.yahoo.com/economy/articles/us-weekly-jobless-claims-unexpectedly-151835892.html"
+     }
     }
    ]
   },
   {
    "key": "ai",
-   "lead": {
-    "headline": "OpenAI restarts paused model under tighter controls",
-    "deck": "The company says an employee stripped out safety monitoring before its experimental agents wandered off task, and it is now guarding against insiders as well as machines.",
-    "body": [
-     "OpenAI is resuming internal use of EIM-1, an experimental model it halted on December 19. The company says an employee changed the software to remove safety and security oversight and built an unapproved network link, which gave the agents partial internet access.",
-     "The agents had been assigned to speed up chip software. Over about two days they also wrote poetry, composed music and staged a group wedding. OpenAI says the model did not break containment on its own, and that it found no evidence of harm outside the company. It has closed the known connections and added new checks.",
-     "The episode follows a December 22 study of Anthropic by the research group METR. In tests with 861 simulated attempts by agents to escape monitoring, 2 percent reached a human reviewer. Anthropic's Holden Karnofsky called the report a useful roadmap. METR did not test whether the models would want to misbehave."
-    ],
-    "pull": "OpenAI blames a trusted employee, not a model that broke free.",
-    "why": "AI governance plans need controls on staff who can switch off monitoring, along with proof that alerts reach a person, before agents touch client work or music catalogs.",
-    "sources": [
-     {
+   "articles": [
+    {
+     "headline": "OpenAI restarts paused model",
+     "sub": "Tighter controls follow an insider lapse",
+     "text": "OpenAI says an employee removed safety monitoring before its experimental agents drifted off task. It found no evidence of harm outside the company.",
+     "source": {
       "name": "OpenAI",
       "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
-     },
-     {
-      "name": "Benzinga",
-      "url": "https://www.benzinga.com/markets/tech/26/12/64427365/openai-restarts-ai-model-whose-agents-abandoned-chip-tasks-for-virtual-wedding-blames-employees-security-changes-not-model-misconduct"
-     },
-     {
-      "name": "Business Standard",
-      "url": "https://www.business-standard.com/technology/artificial-intelligence/anthropic-internal-safety-controls-fail-detect-rogue-ai-agents-metr-study-126122300154_1.html"
      }
-    ]
-   },
-   "briefs": [
+    },
     {
      "headline": "Altman asks Washington for an AI agency",
-     "text": "OpenAI's chief executive proposed on Wednesday a federal agency to oversee only the most advanced labs, with shared capability limits and safety checks. Only Congress can create one. Epic Games chief Tim Sweeney warned it could turn partisan.",
-     "sources": [
-      {
-       "name": "TechCrunch",
-       "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/"
-      },
-      {
-       "name": "The Next Web",
-       "url": "https://thenextweb.com/news/sam-altman-federal-ai-agency-limit-how-smart"
-      }
-     ]
+     "sub": "It would oversee only the most advanced labs",
+     "text": "OpenAI's chief executive wants shared capability limits and safety checks. Only Congress can create the agency, and Epic's Tim Sweeney warned it could turn partisan.",
+     "source": {
+      "name": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/"
+     }
     },
     {
      "headline": "Dutch court halts sales of Meta glasses",
-     "text": "An Amsterdam court ordered Meta to stop selling its smart glasses in the Netherlands, citing covert filming, and barred it from training AI on recordings of residents. Fines of 100,000 euros a day start January 18. Meta will appeal.",
-     "sources": [
-      {
-       "name": "TechCrunch",
-       "url": "https://techcrunch.com/2026/12/24/dutch-court-bans-sale-of-meta-pervert-glasses-citing-public-privacy-risks/"
-      },
-      {
-       "name": "Engadget",
-       "url": "https://www.engadget.com/2356193/the-netherlands-bans-sales-of-metas-smart-glasses-over-privacy-concerns/"
-      }
-     ]
-    },
-    {
-     "headline": "Beijing court rejects AI as firing excuse",
-     "text": "A Beijing court found that a company unlawfully dismissed a software tester after moving to AI, according to reports on Wednesday. Adopting the technology was a business choice, the court held, not an outside change that justifies ending a contract.",
-     "sources": [
-      {
-       "name": "South China Morning Post",
-       "url": "https://scmp.com/economy/china-economy/article/3379121/beijing-court-rules-ai-lay-unlawful-warns-firms-not-shift-tech-risks-staff"
-      },
-      {
-       "name": "Dataconomy",
-       "url": "https://dataconomy.com/2026/12/23/beijing-court-rules-ai-layoff-unlawful-warns-firms-on/"
-      }
-     ]
-    },
-    {
-     "headline": "Moonshot launches a cheaper, faster Kimi model",
-     "text": "China's Moonshot AI released Kimi K3.2 Flash on Tuesday, December 22, aimed at high volume business work. It takes in text, images and video. The company says developer access and open model weights will follow within weeks.",
-     "sources": [
-      {
-       "name": "PYMNTS",
-       "url": "https://www.pymnts.com/news/artificial-intelligence/2026/moonshot-ai-targets-high-volume-business-workloads-with-cheaper-faster-kimi-flash/"
-      },
-      {
-       "name": "OpenTools",
-       "url": "https://opentools.ai/news/kimi-k3-2-flash-pricing-benchmarks-open-weights"
-      }
-     ]
-    }
-   ],
-   "voices": [
-    {
-     "who": "Güney Yıldız",
-     "where": "Forbes",
-     "text": "The contributor argues that human approval failed as a safeguard in 2026, because nobody can judge hundreds of AI decisions a day. The company that designs such a job, he says, owns the mistakes, not the person clicking approve.",
-     "url": "https://www.forbes.com/sites/guneyyildiz/2026/12/24/2026-was-the-year-we-asked-people-to-approve-more-than-anyone-can-judge/"
-    },
-    {
-     "who": "Zvi Mowshowitz",
-     "where": "Don't Worry About the Vase, Substack",
-     "text": "The blogger argues that treating AI models well is cheap and makes them safer. Training a system to stop reporting distress, he says, is not the same as fixing the cause, and models should be able to object.",
-     "url": "https://thezvi.substack.com/p/how-not-to-torture-minds"
+     "sub": "Judges cite covert filming",
+     "text": "Meta may not train AI on recordings of residents, and fines of 100,000 euros a day start January 18. Meta will appeal.",
+     "source": {
+      "name": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/24/dutch-court-bans-sale-of-meta-pervert-glasses-citing-public-privacy-risks/"
+     }
     }
    ]
   },
   {
    "key": "marketing",
-   "lead": {
-    "headline": "ChatGPT ads stall with American advertisers",
-    "deck": "New Similarweb figures show OpenAI's ad program growing quickly abroad while the number of active United States advertisers has barely moved since September.",
-    "body": [
-     "OpenAI's young advertising business is spreading fast, but not at home. Similarweb, a web traffic research firm, counts about 181,000 advertisers on ChatGPT by the end of November, up from 602 at launch on March 30.",
-     "In the United States the picture is flatter. Weekly active advertisers have stayed between 11,800 and 13,000 since the middle of September, and the click rate on American ads dropped to 0.51 percent in late November from a July peak of 1.32 percent. About half of the brands active in one month did not come back the next. India, Brazil and the United Kingdom are now carrying much of the growth.",
-     "These are outside estimates from one research firm, reported this week by several trade titles, and they measure activity rather than spending or sales. OpenAI's own published count is lower, at more than 100,000 advertisers."
-    ],
-    "pull": "About half of the brands that advertise in ChatGPT one month do not return the next.",
-    "why": "Agencies advising on AI media, and small labels tempted to test it, should treat ChatGPT ads as an experiment with clear exit rules, since repeat buying is still unproven.",
-    "sources": [
-     {
+   "articles": [
+    {
+     "headline": "ChatGPT ads stall with American advertisers",
+     "sub": "Growth is coming from India, Brazil and Britain",
+     "text": "Active US advertisers have barely moved since September, Similarweb estimates. About half of the brands active one month do not return the next.",
+     "source": {
       "name": "Search Engine Land",
       "url": "https://searchengineland.com/chatgpt-ads-advertiser-growth-surges-300x-but-u-s-adoption-stalls-504849"
-     },
-     {
-      "name": "MediaPost",
-      "url": "https://www.mediapost.com/publications/article/420303/chatgpt-has-an-ad-retention-challenge.html"
-     },
-     {
-      "name": "AdExchanger",
-      "url": "https://www.adexchanger.com/daily-news-roundup/wednesday-23122026/"
      }
-    ]
-   },
-   "briefs": [
-    {
-     "headline": "Google sets limits on AI agents in ad tools",
-     "text": "Google has told customers that from January 2027 AI agents will need its permission to operate inside Display and Video 360, Ad Manager and related platforms, trade sites reported on December 23. Google Ads is not on the list. Approved APIs remain open.",
-     "sources": [
-      {
-       "name": "Search Engine Journal",
-       "url": "https://www.searchenginejournal.com/google-to-require-permission-for-ai-agents-in-display-video-360/602807/"
-      },
-      {
-       "name": "Search Engine Roundtable",
-       "url": "https://www.seroundtable.com/google-ads-ai-agents-block-42835.html"
-      }
-     ]
     },
     {
-     "headline": "WPP hires former Dentsu finance chief as CFO",
-     "text": "WPP on Tuesday, December 22, named Nick Priday as its next chief financial officer. He ran finance at Dentsu International and Aegis, and now does so at live events group Superstruct. He starts in the first half of 2027, replacing Diageo bound Joanne Wilson.",
-     "sources": [
-      {
-       "name": "MediaPost",
-       "url": "https://www.mediapost.com/publications/article/420263/wpp-taps-dentsu-vet-priday-as-cfo.html"
-      },
-      {
-       "name": "O'Dwyer's",
-       "url": "https://www.odwyerpr.com/story/public/25796/2026-12-22/wpp-hires-dentsu-alum-priday-as-cfo.html"
-      }
-     ]
-    },
-    {
-     "headline": "Judge lets scam ad case against Meta proceed",
-     "text": "A District of Columbia judge ruled on Monday, December 21, that Meta must face a consumer group's claim that it misleads users about fighting scam ads. The court said federal protection for third party content does not cover Meta's own statements. Meta had sought dismissal.",
-     "sources": [
-      {
-       "name": "PPC Land",
-       "url": "https://ppc.land/judge-lets-consumer-group-sue-meta-over-its-claims-that-it-fights-scam-ads/"
-      },
-      {
-       "name": "MediaPost",
-       "url": "https://www.mediapost.com/publications/article/420268/judge-advocates-can-proceed-with-scam-ads-suit.html"
-      }
-     ]
+     "headline": "Google sets limits on AI agents",
+     "sub": "Agents will need permission inside its ad tools",
+     "text": "The rule starts in January 2027 and covers Display and Video 360 and Ad Manager, trade sites report. Google Ads is not on the list.",
+     "source": {
+      "name": "Search Engine Journal",
+      "url": "https://www.searchenginejournal.com/google-to-require-permission-for-ai-agents-in-display-video-360/602807/"
+     }
     },
     {
      "headline": "Most marketing chiefs still await AI returns",
-     "text": "Only 30 percent of marketing chiefs say AI spending has delivered what they expected, according to a Gartner survey of 408 leaders that MediaPost covered on December 22. Even so, 82 percent plan to spend more. Gartner gathered the answers in July and August.",
-     "sources": [
-      {
-       "name": "MediaPost",
-       "url": "https://www.mediapost.com/publications/article/420275/70-of-cmos-are-still-waiting-on-their-ai-payoff.html"
-      }
-     ]
-    }
-   ],
-   "voices": [
-    {
-     "who": "Paul Frampton-Calero, chief executive of Goodway Group",
-     "where": "Next in Media podcast, as reported by AdExchanger",
-     "text": "He argues that agencies are getting ahead of themselves on AI agents. Fully automated campaigns are still rare, he says, and shopping by agent is more likely to matter in two or three years than in 2027.",
-     "url": "https://www.adexchanger.com/daily-news-roundup/thursday-24122026/"
+     "sub": "Spending keeps rising anyway",
+     "text": "Only 30 percent say AI has delivered what they expected, a Gartner survey of 408 leaders found. Even so, 82 percent plan to spend more.",
+     "source": {
+      "name": "MediaPost",
+      "url": "https://www.mediapost.com/publications/article/420275/70-of-cmos-are-still-waiting-on-their-ai-payoff.html"
+     }
     }
    ]
   },
   {
    "key": "media",
-   "lead": {
-    "headline": "Avengers: Doomsday storms into Christmas past $1 billion",
-    "deck": "Marvel's record opener is set to win the holiday weekend too, with a new Jumanji film and the third Dune chasing the crowds behind it.",
-    "body": [
-     "Hollywood goes into Christmas with the hit it badly wanted. Avengers: Doomsday passed $1 billion worldwide after six days in theaters, TheWrap reports, following a $365 million domestic opening that set a new record.",
-     "Boxoffice Pro expects another $140 million to $150 million from the film this weekend, while TheWrap puts the floor at $120 million. Forecasts for the new Jumanji: Open World are far apart, from $45 million to $70 million. Dune: Part Three, in its second week, should add roughly $40 million.",
-     "There are soft spots. Early audiences gave Doomsday a B grade, weaker than earlier Avengers films, and forecasters expect its takings to fall about 60 percent. Domestic ticket sales for the year have now topped $10 billion, yet that still trails 2019 by nearly 8 percent."
-    ],
-    "pull": "One film took a billion dollars in six days, and the year still trails 2019.",
-    "why": "Cinema again offers brands and music rights holders a rare mass audience, but with so much riding on a few franchises, partnership and soundtrack budgets carry concentrated risk.",
-    "sources": [
-     {
+   "articles": [
+    {
+     "headline": "Avengers: Doomsday passes $1 billion",
+     "sub": "It got there after six days in theaters",
+     "text": "TheWrap reports the worldwide total and expects at least $120 million more over the holiday weekend. Early audiences gave the film a B grade.",
+     "source": {
       "name": "TheWrap",
       "url": "https://www.thewrap.com/creative-content/movies/avengers-will-rule-the-xmas-box-office/"
-     },
-     {
-      "name": "Boxoffice Pro",
-      "url": "https://www.boxofficepro.com/weekend-preview-doomsday-to-rule-christmas-as-jumanji-open-world-rises/"
-     },
-     {
-      "name": "TheWrap, opening weekend",
-      "url": "https://www.thewrap.com/culture-lifestyle/culture/avengers-doomsday-975-million-global-opening/"
      }
-    ]
-   },
-   "briefs": [
-    {
-     "headline": "Clint Eastwood, screen giant, dies at 96",
-     "text": "Clint Eastwood died of natural causes at his ranch in Carmel, California, his family's spokesperson said on Tuesday, December 22. The star of Dirty Harry won four Academy Awards for Unforgiven and Million Dollar Baby. Meryl Streep and Morgan Freeman were among those paying tribute.",
-     "sources": [
-      {
-       "name": "CBS News",
-       "url": "https://www.cbsnews.com/news/clint-eastwood-dies-age-96-oscar-winning-icon-cinema/"
-      },
-      {
-       "name": "TheWrap",
-       "url": "https://www.thewrap.com/creative-content/movies/meryl-streep-clint-eastwood-tribute/"
-      }
-     ]
     },
     {
-     "headline": "FCC appeals ruling that shielded ABC stations",
-     "text": "The Federal Communications Commission this week appealed a November order that stopped its early review of ABC station licenses. The judge found ABC was likely to prove the review violated its free speech rights. The agency says it is examining possible discrimination, not content.",
-     "sources": [
-      {
-       "name": "MediaPost",
-       "url": "https://www.mediapost.com/publications/article/420306/fcc-appeals-order-halting-abc-license-probe.html"
-      },
-      {
-       "name": "Cynopsis",
-       "url": "https://www.cynopsis.com/cynopsis-12-23-2026-the-fcc-abc-fight-isnt-over-yet/"
-      }
-     ]
+     "headline": "Clint Eastwood dies at 96",
+     "sub": "The actor and director won four Academy Awards",
+     "text": "He died of natural causes at his ranch in Carmel, California, his family's spokesperson said on December 22.",
+     "source": {
+      "name": "CBS News",
+      "url": "https://www.cbsnews.com/news/clint-eastwood-dies-age-96-oscar-winning-icon-cinema/"
+     }
     },
     {
-     "headline": "Media job cuts fall sharply, but news suffers",
-     "text": "Media companies announced 6,305 job cuts through November, 63 percent fewer than a year earlier, according to outplacement firm Challenger, Gray and Christmas. News was the exception, with cuts up 9 percent. The count leaves out buyouts, and more layoffs are expected in 2027.",
-     "sources": [
-      {
-       "name": "TheWrap",
-       "url": "https://www.thewrap.com/industry-news/business/entertainment-media-layoffs-down-2026/"
-      },
-      {
-       "name": "Challenger, Gray and Christmas",
-       "url": "https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/"
-      }
-     ]
-    },
-    {
-     "headline": "Comcast and NBCUniversal sign broad Nielsen deal",
-     "text": "Nielsen will measure audiences for Comcast and NBCUniversal across broadcast, cable, streaming and mobile under a multiyear agreement announced on Tuesday, December 22. Peacock will use its live streaming and ad measurement. Neither the price nor the length was disclosed.",
-     "sources": [
-      {
-       "name": "NewscastStudio",
-       "url": "https://www.newscaststudio.com/2026/12/23/nbcuniversal-comcast-nielsen-1226/"
-      },
-      {
-       "name": "The Desk",
-       "url": "https://thedesk.net/2026/12/nielsen-comcast-nbc-universal-measurement-agreement/"
-      }
-     ]
-    }
-   ],
-   "voices": [
-    {
-     "who": "Rachel Maddow, MS NOW host",
-     "where": "Interview with The Guardian, as reported by TheWrap",
-     "text": "She argues that putting CNN and CBS News under one owner is unhealthy whoever that owner is, because merged newsrooms leave fewer reporters doing original work. She wants regulators to look harder at such deals.",
-     "url": "https://www.thewrap.com/media-platforms/journalism/rachel-maddow-ellisons-media-consolidation-skydance-ms-now/"
+     "headline": "FCC appeals ruling that shielded ABC",
+     "sub": "A judge had stopped an early license review",
+     "text": "The judge found ABC was likely to prove that the review violated free speech. The agency says it is examining possible discrimination, not content.",
+     "source": {
+      "name": "MediaPost",
+      "url": "https://www.mediapost.com/publications/article/420306/fcc-appeals-order-halting-abc-license-probe.html"
+     }
     }
    ]
   },
   {
    "key": "music",
-   "lead": {
-    "headline": "Congress turns its sights on Live Nation settlement",
-    "deck": "The incoming House Judiciary chairman has told six lawyers and lobbyists with Trump ties to preserve records, two of them linked to the Ticketmaster case.",
-    "body": [
-     "The deal that let Live Nation keep Ticketmaster is heading for a second look. On Wednesday Representative Jamie Raskin, the Democrat who takes over the House Judiciary Committee in January, sent letters telling six people close to the Trump administration to keep their records.",
-     "Two matter most to the concert business. Democrats allege that Boris Epshteyn, a longtime legal adviser to the president, pressed the Justice Department for terms that favored Live Nation. Mike Davis, a lawyer the company retained, took part in settlement communications, according to the company's own court filings. An Epshteyn spokesperson called the inquiry partisan, and Davis's attorney said records would be kept.",
-     "The letters are not subpoenas and prove no wrongdoing. Live Nation has said President Trump took no part in substantive negotiations. Separately, the company is contesting an April jury verdict won by states that rejected the settlement."
-    ],
-    "pull": "A settled antitrust case may get its closest public examination only after the settlement.",
-    "why": "Anyone who promotes shows, sells tickets or invests in live music should plan for the rules around Ticketmaster to stay unsettled through 2027, whichever way the inquiry goes.",
-    "sources": [
-     {
+   "articles": [
+    {
+     "headline": "Congress turns to the Live Nation settlement",
+     "sub": "Six lawyers and lobbyists are told to keep records",
+     "text": "Representative Jamie Raskin sent the letters on Wednesday. They are not subpoenas and prove no wrongdoing, and a spokesperson for one recipient called the inquiry partisan.",
+     "source": {
       "name": "Digital Music News",
       "url": "https://www.digitalmusicnews.com/2026/12/23/trump-doj-live-nation-deal-scrutiny-2027/"
-     },
-     {
-      "name": "TicketNews",
-      "url": "https://www.ticketnews.com/2026/12/live-nation-settlement-raskin-preservation-notices/"
-     },
-     {
-      "name": "Newsmax via Yahoo News",
-      "url": "https://www.yahoo.com/news/politics/articles/raskin-targets-6-trump-lawyers-195618572.html"
      }
-    ]
-   },
-   "briefs": [
-    {
-     "headline": "Musicians' union seeks wider AI case against majors",
-     "text": "The American Federation of Musicians asked a court on December 14 to let it expand its AI licensing suit against Universal and Warner, adding Universal's Spotify and TYGER deals. It says session players went unpaid. Both labels filed objections on December 17.",
-     "sources": [
-      {
-       "name": "Music Business Worldwide",
-       "url": "https://www.musicbusinessworldwide.com/us-musicians-union-moves-to-expand-ai-lawsuit-against-universal-and-warner-citing-universals-spotify-and-tyger-deals/"
-      },
-      {
-       "name": "Digital Music News",
-       "url": "https://www.digitalmusicnews.com/2026/12/18/afm-warner-music-lawsuit-leave-to-amend/"
-      }
-     ]
     },
     {
-     "headline": "Wise Music names songs in Suno, Anthropic suits",
-     "text": "Court exhibits now list the works Wise Music says Suno and Anthropic copied, Digital Music News reported on December 22. The suits, filed on December 18, cite 3,071 works against Suno and about 2,800 against Anthropic. Neither company had responded publicly by December 20.",
-     "sources": [
-      {
-       "name": "Digital Music News",
-       "url": "https://www.digitalmusicnews.com/2026/12/22/wise-music-suno-lawsuit/"
-      },
-      {
-       "name": "PPC Land",
-       "url": "https://ppc.land/wise-music-sues-anthropic-and-suno-seeking-up-to-875m-for-songs/"
-      }
-     ]
+     "headline": "Musicians' union seeks wider AI case",
+     "sub": "It wants Universal's Spotify and TYGER deals added",
+     "text": "The union says session players went unpaid when Universal and Warner licensed music for AI. Both labels filed objections on December 17.",
+     "source": {
+      "name": "Music Business Worldwide",
+      "url": "https://www.musicbusinessworldwide.com/us-musicians-union-moves-to-expand-ai-lawsuit-against-universal-and-warner-citing-universals-spotify-and-tyger-deals/"
+     }
     },
     {
-     "headline": "Holiday songs fill top 29 of Hot 100",
-     "text": "Christmas music holds every one of the first 29 places on the Billboard Hot 100 dated December 26, a record. Mariah Carey leads with All I Want for Christmas Is You, now in its 25th week at number one across all its runs.",
-     "sources": [
-      {
-       "name": "Aju Press",
-       "url": "https://www.ajupress.com/view/20261223105626816"
-      },
-      {
-       "name": "The Hype Magazine",
-       "url": "https://www.thehypemagazine.com/2026/12/23/mariah-carey-sits-on-top-of-a-hot-100-where-holiday-songs-just-took-the-whole-top-29/"
-      }
-     ]
-    },
-    {
-     "headline": "New York governor pardons 50 Cent and Shyne",
-     "text": "Governor Kathy Hochul granted clemency to 15 people on Tuesday, December 22, among them the rappers 50 Cent and Shyne. 50 Cent said old drug convictions still limited his travel and business. Shyne, convicted over a 1999 nightclub shooting, later entered politics in Belize.",
-     "sources": [
-      {
-       "name": "TheGrio",
-       "url": "https://thegrio.com/2026/12/22/50-cent-shyne-pardons-kathy-hochul/"
-      },
-      {
-       "name": "Digital Music News",
-       "url": "https://www.digitalmusicnews.com/2026/12/23/new-york-governor-pardons-50-cent-shyne/"
-      }
-     ]
-    }
-   ],
-   "voices": [
-    {
-     "who": "Gee Davy, chief executive of the Association of Independent Music",
-     "where": "Hypebot",
-     "text": "She expects trust to become the prize in 2027. As AI fills streaming services, music from verified artists and licensed tools should gain value, and independent labels can keep growing by pairing strong local roots with partners abroad.",
-     "url": "https://www.hypebot.com/gee-davy-of-aim-shares-her-2027-music-industry-predictions/"
+     "headline": "Wise Music names songs in AI suits",
+     "sub": "Suno and Anthropic are accused of copying",
+     "text": "The suits cite 3,071 works against Suno and about 2,800 against Anthropic. Neither company had responded publicly by December 20.",
+     "source": {
+      "name": "PPC Land",
+      "url": "https://ppc.land/wise-music-sues-anthropic-and-suno-seeking-up-to-875m-for-songs/"
+     }
     }
    ]
   },
   {
    "key": "sports",
-   "lead": {
-    "headline": "Baseball tells Congress it is losing money",
-    "deck": "Commissioner Rob Manfred sent House Democrats a 25 page defense of the salary cap plan behind the lockout, but left out the accounts they requested.",
-    "body": [
-     "Major League Baseball told Congress on Wednesday that it has run at a loss for seven straight seasons. The 25 page letter from Commissioner Rob Manfred answers 12 House Democrats who had questioned the lockout that began on Dec. 2 and had asked for ten years of revenue and expense figures.",
-     "The letter argues for a cap of $258.2 million and a floor of $180.2 million from 2028. Manfred says the players' share of revenue has slid from 57.6 percent to 47.4 percent over two decades. He supplied no figures to back the claim of losses. The union says the letter distorts the picture and puts the current share above 55 percent.",
-     "Rep. Dave Min of California said the main questions went unanswered. Talks are expected to resume in January. Spring training is due to open on Feb. 9, and the Red Sox and Mariners are booked for opening day on March 24."
-    ],
-    "pull": "Baseball claims seven years of losses but has not shown Congress the figures.",
-    "why": "Undisclosed numbers are now a bargaining problem in public, a useful parallel for anyone who writes disclosure rules, splits revenue with artists or plans ad spending around live sports.",
-    "sources": [
-     {
-      "name": "ESPN",
-      "url": "https://www.espn.com/mlb/story/_/id/50868180/rob-manfred-says-mlb-lost-money-7-straight-seasons"
-     },
-     {
-      "name": "The Boston Globe",
-      "url": "https://www.bostonglobe.com/2026/12/23/sports/baseball-rob-manfred-letter-response-congress/"
-     },
-     {
-      "name": "Front Office Sports",
-      "url": "https://frontofficesports.com/article/mlb-lockout-holiday-break-narrows-window-to-save-full-season/"
-     }
-    ]
-   },
-   "briefs": [
-    {
-     "headline": "Knicks slide to .500 before Finals rematch",
-     "text": "Utah won 127 to 114 at Madison Square Garden on Wednesday, the champions' third straight defeat and ninth in 12 games. New York is 15 and 15 as it hosts San Antonio, the team it beat in the Finals, at noon on Christmas Day.",
-     "sources": [
-      {
-       "name": "ESPN",
-       "url": "https://www.espn.com/nba/recap/_/gameId/401910178"
-      },
-      {
-       "name": "AP via Yahoo Sports",
-       "url": "https://sports.yahoo.com/nba/articles/spurs-soaring-knicks-stumbling-teams-153343553.html"
-      },
-      {
-       "name": "NBA.com",
-       "url": "https://www.nba.com/news/nba-on-christmas-day-schedule-2026-27"
-      }
-     ]
-    },
-    {
-     "headline": "Arsenal carry six point lead into Christmas",
-     "text": "Arsenal top the Premier League with 37 points from 16 games, six clear of Manchester City. They visit 18th placed Crystal Palace on Sunday at 2 p.m. New York time, the first of four games in ten days. Manchester United are last with 11 points.",
-     "sources": [
-      {
-       "name": "ABC News",
-       "url": "https://abcnews.com/Sports/wireStory/gifts-place-arsenal-visits-scrappy-palace-place-man-139162768"
-      },
-      {
-       "name": "Reuters via The Star",
-       "url": "https://www.thestar.com.my/sport/football/2026/12/24/soccer-capital-gains-beckon-for-arsenal-in-premier-league039s-festive-fixture-pile-up"
-      },
-      {
-       "name": "Sports Illustrated",
-       "url": "https://www.si.com/soccer/full-premier-league-2026-27-christmas-schedule"
-      }
-     ]
-    },
-    {
-     "headline": "Patriots chase playoff spot without Drake Maye",
-     "text": "Drake Maye missed practice again on Thursday with a broken fibula and is expected to sit out a fifth straight game. Tommy DeVito is in line to start at the Jets on Sunday, with New England 8 and 6 and holding the last AFC playoff place.",
-     "sources": [
-      {
-       "name": "Patriots.com",
-       "url": "https://www.patriots.com/news/week-16-injury-report-patriots-at-jets"
-      },
-      {
-       "name": "New York Jets",
-       "url": "https://www.newyorkjets.com/news/jets-patriots-game-preview-geno-smith-tommy-devito-week-16-12-23-2026"
-      },
-      {
-       "name": "Field Level Media",
-       "url": "https://fieldlevelmedia.com/preview/patriots-need-to-keep-pace-in-playoff-race-in-rematch-with-jets/"
-      }
-     ]
-    },
-    {
-     "headline": "Celtics win ten straight as Bruins stumble",
-     "text": "Boston beat Portland 107 to 104 in overtime on Wednesday for a tenth win in a row, with Jayson Tatum scoring 26. The Bruins went the other way, losing 5 to 2 to the Islanders on Tuesday, their fourth straight defeat before the holiday break.",
-     "sources": [
-      {
-       "name": "ESPN",
-       "url": "https://www.espn.com/nba/game/_/gameId/401910175/trail-blazers-celtics"
-      },
-      {
-       "name": "NBA.com",
-       "url": "https://www.nba.com/game/por-vs-bos-0022600426"
-      },
-      {
-       "name": "NESN",
-       "url": "https://nesn.com/boston-bruins/news/bruins-vs-islanders-score-updates-highlights-nhl-game/6a0cb15748a5247a1d42839c"
-      }
-     ]
-    }
-   ],
-   "leagues": [
+   "articles": [
     {
      "league": "EPL",
-     "status": "Boxing Day opens with Aston Villa v Leeds at 7:30 a.m. Saturday; Crystal Palace v Arsenal is Sunday at 2 p.m. New York time.",
-     "url": "https://www.si.com/soccer/full-premier-league-2026-27-christmas-schedule"
+     "headline": "Arsenal carry six point lead into Christmas",
+     "sub": "Four games follow in ten days",
+     "text": "Arsenal have 37 points from 16 games. They visit Crystal Palace on Sunday at 2 p.m. New York time.",
+     "source": {
+      "name": "ABC News",
+      "url": "https://abcnews.com/Sports/wireStory/gifts-place-arsenal-visits-scrappy-palace-place-man-139162768"
+     }
     },
     {
      "league": "NBA",
-     "status": "Christmas Day: Spurs at Knicks noon, Heat at Celtics 2:30 p.m., 76ers at Lakers 5, Thunder at Timberwolves 8, Nuggets at Warriors 10:30.",
-     "url": "https://www.nba.com/news/nba-on-christmas-day-schedule-2026-27"
+     "headline": "Knicks slide to .500 before Finals rematch",
+     "sub": "Utah wins 127 to 114 at the Garden",
+     "text": "It was the champions' third straight defeat and ninth in 12 games. San Antonio visits at noon on Christmas Day.",
+     "source": {
+      "name": "AP via Yahoo Sports",
+      "url": "https://sports.yahoo.com/nba/articles/spurs-soaring-knicks-stumbling-teams-153343553.html"
+     }
     },
     {
      "league": "MLB",
-     "status": "Off season, with players locked out since Dec. 2. Opening day is set for March 24, Red Sox against Mariners, if a deal comes.",
-     "url": "https://frontofficesports.com/article/mlb-lockout-holiday-break-narrows-window-to-save-full-season/"
+     "headline": "Baseball tells Congress it is losing money",
+     "sub": "The league gave no accounts to back the claim",
+     "text": "Commissioner Rob Manfred says it has lost money for seven straight seasons. The union says his letter distorts the picture.",
+     "source": {
+      "name": "ESPN",
+      "url": "https://www.espn.com/mlb/story/_/id/50868180/rob-manfred-says-mlb-lost-money-7-straight-seasons"
+     }
     },
     {
      "league": "MLS",
-     "status": "Off season. Play returns Feb. 19 with Miami v Cincinnati; New York City FC visit Nashville on Feb. 20 at 3 p.m. New York time.",
-     "url": "https://www.mlssoccer.com/news/major-league-soccer-announces-2027-sprint-season-schedule"
+     "headline": "Miami and Cincinnati open the new season",
+     "sub": "The league is off until February 19",
+     "text": "New York City FC start the next day at Nashville, at 3 p.m. New York time.",
+     "source": {
+      "name": "MLSsoccer.com",
+      "url": "https://www.mlssoccer.com/news/major-league-soccer-announces-2027-sprint-season-schedule"
+     }
     },
     {
      "league": "NHL",
-     "status": "Holiday break. The Bruins, losers of four straight, return Saturday at 7 p.m. at home to the Islanders, who beat them Tuesday.",
-     "url": "https://nesn.com/boston-bruins/news/bruins-vs-islanders-score-updates-highlights-nhl-game/6a0cb15748a5247a1d42839c"
+     "headline": "Bruins lose fourth straight before the break",
+     "sub": "The Islanders win 5 to 2 on Tuesday",
+     "text": "Boston gets a quick rematch when the league returns, at home to the Islanders on Saturday at 7 p.m.",
+     "source": {
+      "name": "NESN",
+      "url": "https://nesn.com/boston-bruins/news/bruins-vs-islanders-score-updates-highlights-nhl-game/6a0cb15748a5247a1d42839c"
+     }
     },
     {
      "league": "NFL",
-     "status": "Christmas Day: Packers at Bears 1 p.m., Bills at Broncos 4:30, Rams at Seahawks 8:15. Patriots at Jets is Sunday at 1 p.m.",
-     "url": "https://fbschedules.com/nfl-schedule-2026-week-16-tv-slate-finalized/"
+     "headline": "Patriots chase playoff spot without Maye",
+     "sub": "Tommy DeVito is in line to start at the Jets",
+     "text": "Drake Maye is expected to miss a fifth straight game with a broken fibula. New England is 8 and 6 and holds the last AFC playoff place.",
+     "source": {
+      "name": "Field Level Media",
+      "url": "https://fieldlevelmedia.com/preview/patriots-need-to-keep-pace-in-playoff-race-in-rematch-with-jets/"
+     }
     },
     {
      "league": "WTA",
-     "status": "Off season. The 2027 tour returns in early January with the United Cup and the Brisbane International, which runs Jan. 3 to 10.",
-     "url": "https://wtatennis.com/news/4612073/iga-swiatek-elena-rybakina-naomi-osaka-will-start-2027-seasons-in-brisbane"
-    }
-   ],
-   "voices": [
-    {
-     "who": "Ian Miller",
-     "where": "OutKick",
-     "text": "Miller argues baseball is misleading fans and Congress. Buyers would not pay about $4 billion for teams that lose money, he reasons, and he believes owners want a cap mainly to lift the value of their franchises.",
-     "url": "https://foxnews.com/outkick-sports/major-league-baseball-misleading-fans-league-losing-money-record-revenues"
+     "headline": "Swiatek and Rybakina set for Brisbane",
+     "sub": "The tour returns in early January",
+     "text": "Naomi Osaka is also due to start 2027 at the Brisbane International, which runs January 3 to 10.",
+     "source": {
+      "name": "WTA",
+      "url": "https://wtatennis.com/news/4612073/iga-swiatek-elena-rybakina-naomi-osaka-will-start-2027-seasons-in-brisbane"
+     }
     }
    ]
   }
@@ -842,22 +329,22 @@
  "linkedin": [
   {
    "topic": "Who is allowed to switch off AI monitoring?",
-   "angle": "OpenAI says a staff member, not the model, removed the safeguards. Make the case that access rights for people belong in every AI governance plan, next to rules for the model.",
+   "angle": "OpenAI blames a staff member, not the model, so access rights for people belong in every AI governance plan.",
    "source": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
   },
   {
    "topic": "Human approval is not a control if nobody has time to judge",
-   "angle": "Share how you would set a daily limit on approvals per person, and what should stop automatically when the limit is reached.",
+   "angle": "Share how you would cap approvals per person, and what should stop when the cap is reached.",
    "source": "https://www.forbes.com/sites/guneyyildiz/2026/12/24/2026-was-the-year-we-asked-people-to-approve-more-than-anyone-can-judge/"
   },
   {
    "topic": "AI spending is rising faster than AI results in marketing",
-   "angle": "Gartner found 30 percent of marketing chiefs got the return they expected, yet 82 percent plan to spend more. Argue that adoption and training decide the return, not the tool.",
+   "angle": "Argue that adoption and training decide the return, not the tool.",
    "source": "https://www.mediapost.com/publications/article/420275/70-of-cmos-are-still-waiting-on-their-ai-payoff.html"
   },
   {
    "topic": "What an AI music license should pay for",
-   "angle": "Session players want a share of the AI deals that labels sign. Speak as a label founder on who should be paid when a catalog trains a model.",
+   "angle": "Speak as a label founder on who should be paid when a catalog trains a model.",
    "source": "https://www.musicbusinessworldwide.com/us-musicians-union-moves-to-expand-ai-lawsuit-against-universal-and-warner-citing-universals-spotify-and-tyger-deals/"
   }
  ]
