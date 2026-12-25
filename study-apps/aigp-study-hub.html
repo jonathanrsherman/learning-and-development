@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIGP study hub</title>
+<meta name="claude:search" content="A study hub for the IAPP Certified AI Governance Professional (AIGP) exam, built on body of knowledge version 2.1. It has a domain-by-domain study guide with key concepts and a 40-question simulated quiz that scores you by domain. Clean white page with emerald and pink blocks, like a certification prep workbook or flashcard drill.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b0b0b,#eef6f1);--em:#00a86b;--pk:light-dark(#ffd6e0,#4a2430);--mut:light-dark(#555,#a9bdb3);--line:light-dark(#e3e3e3,#1d3a2d);--card:light-dark(#f6faf8,#0a2118)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(32px,6vw,52px)}h2{font-size:clamp(26px,4vw,36px)}h3{font-size:19px;line-height:1.25}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);padding:8px 16px;font-weight:600}
+button:focus-visible,a:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.hero .l{background:var(--em);color:#04140d;padding:40px 24px}
+.hero .r{background:var(--pk);padding:32px 24px}
+.hero p{max-width:60ch;margin:.5em 0}
+.bars div{margin:10px 0}.bars span{display:flex;justify-content:space-between;font-weight:600;font-size:15px}
+.bars i{display:block;height:14px;background:var(--ink);border-radius:4px}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--ink)}
+nav.tabs .wrap{display:flex;gap:8px;padding-block:10px;flex-wrap:wrap}
+nav.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+</style>
+<header class="hero">
+  <div class="l">
+    <h1>AIGP study hub</h1>
+    <p><strong>Plan:</strong> learn each domain here, drill the 40-question quiz until you clear 90%, keep working Privacy Bootcamp, then sit the official IAPP practice exam cold as your readiness check.</p>
+    <p>Real exam: 100 questions, 3 hours, scaled score with 300 of 500 to pass. Built on body of knowledge v2.1 (effective 2 Feb 2026).</p>
+  </div>
+  <div class="r">
+    <h3>Where the questions come from (official practice exam split)</h3>
+    <div class="bars" id="bars"></div>
+  </div>
+</header>
+
+<nav class="tabs"><div class="wrap">
+  <button id="t-guide" aria-pressed="true">Study guide</button>
+  <button id="t-quiz" aria-pressed="false">Simulated quiz</button>
+</div></nav>
+
+<style>
+#guide .wrap{padding-block:28px}
+.dom{border-top:2px solid var(--ink);padding:24px 0}
+.dom header{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.tag{background:var(--em);color:#04140d;font-weight:800;padding:2px 10px;border-radius:6px}
+.comp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:14px}
+.comp section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.comp ul{margin:.3em 0 0;padding-left:1.1em}.comp li{margin:.3em 0}
+.trap{background:var(--pk);border-radius:12px;padding:14px 16px;margin-top:14px}
+.trap b{display:block;margin-bottom:4px}
+</style>
+<main id="guide"><div class="wrap" id="guideBody"></div></main>
+
+<style>
+#quiz{display:none}#quiz .wrap{padding-block:28px;max-width:820px}
+.qtop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.prog{height:10px;background:var(--line);border-radius:5px;margin:12px 0 20px}.prog i{display:block;height:100%;background:var(--em);border-radius:5px}
+.qd{font-size:14px;color:var(--mut);font-weight:600}
+.qt{font-size:19px;font-weight:600;margin:8px 0 16px}
+.opts button{display:block;width:100%;text-align:left;margin:8px 0;border-width:1px;border-color:var(--line);background:var(--card);font-weight:400}
+.opts button.ok{border:2px solid var(--em);background:light-dark(#dcf5ea,#0d3a26)}
+.opts button.no{border:2px solid #d0335a;background:var(--pk)}
+.why{border-left:4px solid var(--em);padding:8px 14px;margin:14px 0;background:var(--card)}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.prim{background:var(--ink);color:var(--bg)}
+.res .big{font-size:52px;font-weight:800;line-height:1}
+.rrow{margin:12px 0}.rrow span{display:flex;justify-content:space-between;font-weight:600}
+.rrow i{display:block;height:14px;border-radius:4px;background:var(--line)}.rrow i b{display:block;height:100%;border-radius:4px;background:var(--em)}
+</style>
+<main id="quiz"><div class="wrap" id="quizBody"></div></main>
+
+<style>footer{border-top:2px solid var(--ink);margin-top:20px}footer p{font-size:14px;color:var(--mut)}</style>
+<footer><div class="wrap"><p>Original study material and questions written from the public AIGP body of knowledge v2.1. Not IAPP content and not exam items. Regulatory dates move: confirm EU AI Act timelines (including any Digital Omnibus changes) and US state law effective dates on IAPP trackers before exam day.</p></div></footer>
+
+<script>
+{
+const DOMS={I:"Foundations of AI governance",II:"Laws, standards and frameworks",III:"Governing AI development",IV:"Governing AI deployment and use"};
+const SPLIT=[["I",22],["II",27],["III",24],["IV",27]];
+document.getElementById('bars').innerHTML=SPLIT.map(([d,n])=>`<div><span>Domain ${d}: ${DOMS[d]}<em>${n}</em></span><i style="width:${n/27*100}%"></i></div>`).join('');
+
+const GUIDE=[
+{d:"I",w:"16 to 20 questions",c:[
+ ["I.A What AI is and why it needs governance",["AI types: narrow vs general; machine learning (supervised, unsupervised, reinforcement); deep learning and neural nets; generative AI and LLMs; agentic AI that plans and takes actions with tools","Harms map to three levels: individuals (bias, privacy, safety, civil rights), groups (discrimination at scale), organizations and society (reputation, legal, misinformation, environment, democratic processes)","Why AI is different: opacity and explainability gaps, probabilistic outputs, scale, drift over time, emergent behavior, data dependency, hallucination","Responsible AI principles recur everywhere: fairness, safety, reliability, privacy, security, transparency, explainability, accountability, human oversight"]],
+ ["I.B Set and communicate expectations",["Roles: board and executive sponsor, AI governance committee, legal, privacy, security, data science, product, procurement, HR, ethics","Cross-functional by design: governance fails when owned by one team","Training: role-based, covering ethics and risk, not only technical skill","Tailor to size, sector, risk appetite and AI maturity","Know the actors: developer or provider builds or places on market; deployer uses under its authority; user interacts; distributors and importers sit in between. Obligations follow the role"]],
+ ["I.C Policies across the life cycle",["Use-case intake, risk tiering, approvals, acceptable use (including generative AI use policies), documentation, monitoring, decommissioning","Update existing policies (privacy, security, procurement, records, HR) rather than building AI governance in a silo","Third-party risk: vendor due diligence, contract terms on data use, IP indemnity, audit rights, incident notice, model change notice, liability"]]
+],trap:"Pick the answer that is cross-functional, risk-based and documented. Answers that put one team in charge or skip stakeholders are usually wrong."},
+{d:"II",w:"19 to 23 questions",c:[
+ ["II.A Privacy law applied to AI",["GDPR principles hit AI hard: lawful basis for training and use, purpose limitation when data is reused for training, data minimization, accuracy, storage limitation","Transparency notices must explain AI processing; Article 22 limits solely automated decisions with legal or similarly significant effects (rights to human intervention, to contest, to an explanation of logic)","DPIA (Article 35) for high-risk processing, which most novel AI qualifies as","Special category and sensitive data need stronger conditions; US state laws add opt-outs for profiling and automated decision-making"]],
+ ["II.B Other existing laws",["IP: copyright in training data and outputs, human authorship requirement for registration, trade secrets in models, patent inventorship","Nondiscrimination: US Title VII, ADA, ECOA and FCRA for credit and hiring; disparate impact counts even without intent","Consumer protection: FTC Section 5 unfair or deceptive practices, AI-washing claims, algorithmic disgorgement (deleting models built on improperly obtained data)","Product liability: the updated EU Product Liability Directive treats software, including AI, as a product"]],
+ ["II.C AI-specific laws (EU AI Act is the anchor)",["Risk tiers: prohibited (social scoring, manipulative techniques, untargeted facial scraping, most real-time remote biometric ID by police, emotion recognition at work and school), high-risk (Annex I product safety and Annex III use areas like hiring, credit, education, essential services, law enforcement, migration, justice), limited risk with transparency duties (chatbots, deepfakes), minimal risk","High-risk provider duties: risk management system, data governance, technical documentation, logging, transparency to deployers, human oversight, accuracy and robustness and cybersecurity, quality management, conformity assessment, CE marking, registration, post-market monitoring, serious incident reporting","Deployer duties: use per instructions, human oversight by competent people, monitor and keep logs, inform workers, and a fundamental rights impact assessment for public bodies and some private deployers such as credit and insurance","General-purpose AI models: documentation, copyright policy, training-data summary; systemic-risk models (presumed above 10^25 FLOPs) add evaluations, adversarial testing, incident reporting, cybersecurity","Penalties: up to 35M euros or 7% of global turnover for prohibited practices; 15M or 3% for most other breaches; 7.5M or 1% for misleading information to authorities","Also know: Colorado AI Act (high-risk consequential decisions, developer and deployer duties), NYC Local Law 144 (bias audits for hiring tools), China generative AI measures, Canada and other national approaches"]],
+ ["II.D Standards and frameworks",["OECD AI Principles (2019, updated 2024): inclusive growth, human rights and democratic values, transparency, robustness and safety, accountability","NIST AI RMF: Govern (cross-cutting culture and accountability), Map (context and risks), Measure (assess and track), Manage (prioritize and respond). Voluntary; Generative AI Profile adds GenAI risks","ISO/IEC 42001: certifiable AI management system standard. ISO/IEC 23894: AI risk management guidance. ISO/IEC 22989: concepts and terminology"]]
+],trap:"Know who carries which EU AI Act duty. Provider vs deployer questions are frequent, and a deployer that substantially modifies a system or puts its name on it becomes a provider."},
+{d:"III",w:"21 to 25 questions",c:[
+ ["III.A Design and build",["Start with business context: problem, intended purpose, foreseeable misuse, affected people, whether AI is even needed","Impact assessments early (AI impact assessment, DPIA, fundamental rights, algorithmic impact)","Apply ethics and policy through design reviews and risk tiering","Document from day one: intended use, limitations, design choices"]],
+ ["III.B Data, training and testing",["Data governance: lawful source, consent and licensing, quality, representativeness, labeling","Lineage tracks data through transformations; provenance records origin and rights","Split train, validation and test sets; test for accuracy, bias across subgroups, robustness, adversarial attacks (red teaming), privacy leakage","Privacy techniques: anonymization, pseudonymization, differential privacy, federated learning, synthetic data","Documentation: datasheets for datasets, model cards"]],
+ ["III.C Release, monitoring, maintenance",["Release readiness: go or no-go gate with sign-offs, testing evidence and residual risk accepted by an accountable owner","Continuous monitoring for data drift, concept drift, performance decay, bias creep, misuse","Periodic reassessments and audits; retraining under change control","Incident management: detect, triage, contain, notify (regulators where required), learn","Transparency disclosures: model cards, system cards, user notices, AI content labeling and watermarking"]]
+],trap:"Data drift is the input distribution changing; concept drift is the relationship between inputs and the correct output changing. Exams test the difference."},
+{d:"IV",w:"21 to 25 questions",c:[
+ ["IV.A Deployment decisions",["Context first: who is affected, stakes, reversibility, human in or on the loop","Model types: proprietary vs open weights, general purpose vs task-specific, small vs large","Options: cloud API, on-premises, edge; techniques like fine-tuning, retrieval-augmented generation (RAG) and prompt engineering, each with different data and control tradeoffs","Agentic deployments need tool permissions, action limits and human approval for consequential steps"]],
+ ["IV.B Assess the system before you buy or deploy",["Deployer impact assessment, even when the vendor did its own","Vendor and license terms: training on your data, output ownership, IP indemnity, acceptable use restrictions, open-source license limits, model update notice, audit rights","Risks of proprietary models: opacity, lock-in, unilateral changes, limited testing access"]],
+ ["IV.C Govern deployment and use",["Deployment policies and acceptable use; training for users","Monitor outputs, user feedback, incidents; periodic reassessment","Keep documentation and logs","Secondary and downstream risks: use beyond intended purpose, outputs feeding other systems","External communication: disclose AI use, explain decisions, offer appeal","Deactivation and localization: kill switch, rollback, geo-limiting where laws differ"]]
+],trap:"Deployers cannot outsource accountability to the vendor. The answer that keeps the deployer assessing, monitoring and contracting for rights usually wins."}
+];
+document.getElementById('guideBody').innerHTML=GUIDE.map(g=>`<article class="dom"><header><span class="tag">Domain ${g.d}</span><h2>${DOMS[g.d]}</h2><span class="qd">${g.w} on the real exam</span></header><div class="comp">${g.c.map(([t,l])=>`<section><h3>${t}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></section>`).join('')}</div><div class="trap"><b>Exam trap</b>${g.trap}</div></article>`).join('');
+
+const Q=[
+["I","An AI system that takes a goal, breaks it into steps and calls external tools to complete them is best described as:",["A rules-based expert system","Agentic AI","Unsupervised learning","A recommender system"],1,"Agentic AI plans and acts through tools with some autonomy, which raises new governance needs such as action limits and approval gates."],
+["I","Which characteristic most distinguishes AI governance from traditional software governance?",["AI systems never need security testing","AI outputs are probabilistic and can change as data drifts","AI is always cheaper to maintain","AI does not process personal data"],1,"Probabilistic behavior and drift mean AI needs ongoing monitoring, not one-time validation."],
+["I","A company forms an AI governance committee. Which membership is most appropriate?",["Data science only","Legal only","Cross-functional: legal, privacy, security, data science, product, risk and business owners","External auditors only"],2,"Governance is cross-functional by design; single-function ownership misses risks."],
+["I","Under common AI governance terminology, the organization that uses an AI system under its own authority in its operations is the:",["Developer","Provider","Deployer","Distributor"],2,"The deployer uses the system under its authority; providers develop or place it on the market."],
+["I","The most effective AI training program for a large enterprise is one that:",["Trains only engineers on model architecture","Is role-based and covers ethics, risk and policy as well as technical skills","Is optional and self-directed","Is delivered once at onboarding"],1,"Role-based training that includes responsible use reaches everyone who touches AI."],
+["I","When adding AI governance, an organization should generally:",["Build a separate policy set that ignores existing ones","Update existing privacy, security, procurement and HR policies to address AI","Wait for regulation before writing policy","Delegate all policy to vendors"],1,"Integrating with existing policies avoids gaps and duplication."],
+["I","Which contract term best protects a company buying a generative AI tool from IP risk in outputs?",["Unlimited free usage","IP infringement indemnity from the vendor","A non-compete","A marketing co-branding clause"],1,"Indemnity shifts output infringement risk to the vendor, a key third-party AI term."],
+["I","A risk-tiering intake process for AI use cases mainly helps an organization:",["Avoid documenting low-risk tools","Apply oversight proportional to each use case's potential harm","Ban all generative AI","Speed procurement by skipping legal review"],1,"Proportionate, risk-based oversight is a core governance principle."],
+["I","Which is a societal-level AI harm rather than an individual-level one?",["A wrongful loan denial","Erosion of trust in elections through synthetic media","A biased hiring score for one applicant","Exposure of one user's chat history"],1,"Election misinformation affects society and democratic processes broadly."],
+["II","Under the GDPR, a decision based solely on automated processing that significantly affects a person triggers rights including:",["A right to free credit monitoring","The right to obtain human intervention and contest the decision","An automatic right to compensation","A right to see the model's source code"],1,"Article 22 safeguards include human intervention, expressing a view and contesting the decision."],
+["II","Reusing customer service data collected for support to train a new marketing model most directly raises which GDPR principle?",["Storage limitation","Purpose limitation","Integrity and confidentiality","Accountability only"],1,"Purpose limitation restricts processing for new purposes incompatible with the original."],
+["II","Under the EU AI Act, which practice is prohibited?",["A spam filter","Social scoring of people leading to detrimental treatment","A customer service chatbot with disclosure","Credit scoring with human review"],1,"Social scoring is an unacceptable-risk practice; credit scoring is high-risk, not banned."],
+["II","An AI tool used to screen job applicants in the EU is classified as:",["Minimal risk","Limited risk","High risk under Annex III","Prohibited"],2,"Employment and recruitment uses are listed in Annex III as high-risk."],
+["II","Which EU AI Act obligation applies to a chatbot interacting with the public?",["Conformity assessment","Telling users they are interacting with an AI system","Registering in the EU database","Fundamental rights impact assessment"],1,"Limited-risk systems carry transparency duties, such as disclosing AI interaction."],
+["II","The highest EU AI Act fine tier, up to 35 million euros or 7% of worldwide turnover, applies to:",["Supplying incorrect information to authorities","Breaching prohibited AI practices","Missing a transparency label","Late registration"],1,"Prohibited practices carry the top tier; misleading information is the lowest tier."],
+["II","A general-purpose AI model is presumed to have systemic risk under the EU AI Act when:",["It has over one million users","Its cumulative training compute exceeds 10^25 FLOPs","It is open source","It is used in the public sector"],1,"The compute threshold creates the presumption; the Commission can also designate models."],
+["II","Which NIST AI RMF function is cross-cutting and establishes culture, roles and accountability?",["Map","Measure","Manage","Govern"],3,"Govern underpins the other three functions."],
+["II","Which standard can an organization be certified against for its AI management system?",["ISO/IEC 22989","ISO/IEC 23894","ISO/IEC 42001","OECD AI Principles"],2,"ISO/IEC 42001 is the certifiable AI management system standard; 23894 is guidance and 22989 is terminology."],
+["II","The FTC has required companies to delete models trained on improperly collected data. This remedy is called:",["Model escrow","Algorithmic disgorgement","Data portability","Safe harbor"],1,"Algorithmic disgorgement removes the benefit of unlawfully obtained data."],
+["II","A hiring algorithm screens out older applicants at higher rates with no intent to discriminate. This is primarily a concern of:",["Disparate impact under anti-discrimination law","Copyright law","Trade secret law","Export control law"],0,"Disparate impact liability can arise from neutral practices with discriminatory effects."],
+["III","Before building an AI system, the first governance step should be to:",["Select the largest available model","Define the business problem, intended purpose and whether AI is appropriate","Collect as much data as possible","Draft the press release"],1,"Business context and intended purpose drive every later risk and design decision."],
+["III","Records of where training data originated and what rights attach to it describe data:",["Provenance","Drift","Augmentation","Normalization"],0,"Provenance covers origin and rights; lineage covers movement and transformation."],
+["III","A team tests model accuracy separately for each demographic subgroup. The main goal is to:",["Speed up training","Detect performance disparities and bias","Reduce storage cost","Comply with copyright"],1,"Subgroup testing surfaces fairness issues hidden by aggregate accuracy."],
+["III","Structured adversarial testing to find harmful or unsafe model behavior before release is called:",["A/B testing","Red teaming","Unit testing","Load testing"],1,"Red teaming probes for misuse, jailbreaks and unsafe outputs."],
+["III","A short document describing a model's intended use, performance across groups and limitations is a:",["Data processing agreement","Model card","Privacy notice","Service level agreement"],1,"Model cards communicate intended use and limits; datasheets do the same for datasets."],
+["III","A fraud model's accuracy drops because fraudsters change tactics, so the same inputs now indicate different outcomes. This is:",["Data drift","Concept drift","Overfitting","Label leakage"],1,"Concept drift is a change in the input-output relationship."],
+["III","Which technique adds calibrated noise so individual records cannot be inferred from outputs?",["Tokenization","Differential privacy","Federated learning","Data labeling"],1,"Differential privacy offers a mathematical privacy guarantee through noise."],
+["III","Who should sign off that residual risk is acceptable before an AI system is released?",["The model developer alone","An accountable business owner through a documented release gate","Any end user","The vendor's sales team"],1,"Release readiness requires documented acceptance by an accountable owner."],
+["III","After a serious AI incident, which step comes before root-cause analysis?",["Public marketing response","Containment, such as pausing or rolling back the system","Retraining on new data","Closing the ticket"],1,"Contain first to stop harm, then investigate and remediate."],
+["III","The main purpose of periodic reassessment after deployment is to:",["Replace continuous monitoring","Confirm the system still performs, remains fair and complies as context, data and law change","Reduce documentation","Avoid audits"],1,"Periodic reviews complement monitoring as conditions evolve."],
+["IV","A company wants a chatbot to answer from its own policy documents without retraining a model. The best technique is:",["Training a model from scratch","Retrieval-augmented generation (RAG)","Reinforcement learning from human feedback","Unsupervised clustering"],1,"RAG grounds responses in your documents at query time without retraining."],
+["IV","A deployer buys a high-risk AI tool whose vendor completed an impact assessment. The deployer should:",["Rely entirely on the vendor's assessment","Conduct its own assessment for its specific context and use","Skip assessment because the vendor is liable","Ask users to assess it"],1,"Context of use differs; deployers keep their own accountability."],
+["IV","Which vendor term matters most when employees will paste confidential data into a generative AI tool?",["Whether the vendor uses customer inputs to train its models","The vendor's logo usage rights","The vendor's office locations","Font licensing"],0,"Training on customer inputs can expose confidential data and IP."],
+["IV","A key risk of deploying a proprietary third-party model is:",["Full visibility into training data","The vendor can change the model without notice, altering behavior","Guaranteed regulatory compliance","No need for monitoring"],1,"Opacity and unilateral change are core proprietary-model risks; contract for change notice."],
+["IV","An AI agent can send payments on behalf of a finance team. The most important control is:",["Unlimited tool access for speed","Scoped permissions with human approval for consequential actions","Disabling logs to protect privacy","Letting the agent self-approve"],1,"Agentic deployments need least-privilege tools and human checkpoints."],
+["IV","A model approved for summarizing internal memos is now used to rank job candidates. This is mainly a:",["Secondary or downstream use risk requiring new assessment","Normal expected use","Copyright issue only","Hardware issue"],0,"Use beyond intended purpose changes the risk profile and triggers reassessment."],
+["IV","Which best supports transparency to people affected by an AI-assisted decision?",["Hiding AI involvement to avoid confusion","Disclosing AI use, explaining the main factors and offering a way to appeal","Publishing the model weights","Sending marketing emails"],1,"Notice, explanation and recourse are the core external communication elements."],
+["IV","A law in one country restricts a deployed feature. The most appropriate control is:",["Shut down globally","Localization controls that disable or adapt the feature in that jurisdiction","Ignore it until enforcement","Rename the feature"],1,"Deactivation and localization controls let deployers adapt by jurisdiction."],
+["IV","Fine-tuning a vendor model on your own data, compared with prompt engineering, generally:",["Requires no data governance","Gives more task fit but adds data, IP and documentation obligations","Removes vendor license terms","Eliminates hallucinations"],1,"Fine-tuning changes the model with your data, so governance duties grow."],
+["IV","The best evidence that a deployed AI system is still operating as intended is:",["The vendor's original sales deck","Ongoing monitoring of outputs, user feedback, incidents and performance metrics","A one-time launch test","The number of users"],1,"Continuous monitoring and logs provide current evidence."]
+];
+
+const qb=document.getElementById('quizBody');
+let S={order:[],i:0,ans:{},done:false,only:null};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const start=only=>{S={order:shuffle(Q.map((_,k)=>k).filter(k=>!only||Q[k][0]===only)),i:0,ans:{},done:false,only};render()};
+const save=()=>{try{localStorage.setItem('aigpS',JSON.stringify(S))}catch(e){}};
+function render(){
+ save();
+ if(S.done)return results();
+ const k=S.order[S.i],[d,t,o,c,w]=Q[k],a=S.ans[k],n=S.order.length;
+ qb.innerHTML=`<div class="qtop"><span class="qd">Question ${S.i+1} of ${n} · Domain ${d}: ${DOMS[d]}</span><button id="rs">Restart</button></div>
+ <div class="prog"><i style="width:${(S.i+1)/n*100}%"></i></div>
+ <div class="qt">${t}</div>
+ <div class="opts">${o.map((x,j)=>`<button data-j="${j}" class="${a==null?'':j===c?'ok':j===a?'no':''}" ${a!=null?'disabled':''}>${'ABCD'[j]}. ${x}</button>`).join('')}</div>
+ ${a!=null?`<div class="why"><b>${a===c?'Correct.':'Not quite.'}</b> ${w}</div>`:''}
+ <div class="nav"><button id="pv" ${S.i?'':'disabled'}>Previous</button><button class="prim" id="nx" ${a==null?'disabled':''}>${S.i===n-1?'See results':'Next'}</button></div>`;
+ qb.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{S.ans[k]=+b.dataset.j;render()});
+ qb.querySelector('#pv').onclick=()=>{S.i--;render()};
+ qb.querySelector('#nx').onclick=()=>{if(S.i===n-1)S.done=true;else S.i++;render();qb.scrollIntoView({block:'start'})};
+ qb.querySelector('#rs').onclick=()=>start(null);
+}
+function results(){
+ const by={};S.order.forEach(k=>{const d=Q[k][0];by[d]=by[d]||[0,0];by[d][1]++;if(S.ans[k]===Q[k][3])by[d][0]++});
+ const tot=Object.values(by).reduce((s,[a])=>s+a,0),n=S.order.length,p=Math.round(tot/n*100);
+ const weak=Object.entries(by).sort((x,y)=>x[1][0]/x[1][1]-y[1][0]/y[1][1])[0];
+ qb.innerHTML=`<div class="res"><div class="big">${p}%</div><p>${tot} of ${n} correct. ${p>=90?'You hit the 90% bar. Keep Bootcamp scores up, then take the official IAPP practice exam cold.':'Target is 90%. Review the weakest domain in the study guide, then retake.'}</p>
+ ${Object.entries(by).map(([d,[a,b]])=>`<div class="rrow"><span>Domain ${d}: ${DOMS[d]}<em>${a}/${b}</em></span><i><b style="width:${a/b*100}%"></b></i></div>`).join('')}
+ <p><strong>Weakest:</strong> Domain ${weak[0]}.</p>
+ <div class="nav"><button class="prim" id="ra">Retake all 40</button><button id="rw">Drill Domain ${weak[0]} only</button></div></div>`;
+ qb.querySelector('#ra').onclick=()=>start(null);
+ qb.querySelector('#rw').onclick=()=>start(weak[0]);
+}
+const tg=document.getElementById('t-guide'),tq=document.getElementById('t-quiz');
+const show=q=>{document.getElementById('guide').style.display=q?'none':'block';document.getElementById('quiz').style.display=q?'block':'none';tg.setAttribute('aria-pressed',!q);tq.setAttribute('aria-pressed',q);location.hash=q?'quiz':'guide'};
+tg.onclick=()=>show(false);tq.onclick=()=>show(true);
+let saved=null;try{saved=JSON.parse(localStorage.getItem('aigpS'))}catch(e){}
+if(saved&&saved.order&&saved.order.length){S=saved;render()}else start(null);
+if(location.hash==='#quiz')show(true);
+}
+</script>
+</body>
+</html>

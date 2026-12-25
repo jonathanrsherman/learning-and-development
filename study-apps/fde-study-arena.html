@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FDE Study Arena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a friendly study buddy; plain words, short rounds, no clutter
+   IDEA: a quiz card sitting on the AgentKit dotted canvas
+   PICTURE: the question card itself, large and centred
+   COLOUR and TYPE: pale dotted canvas, white card, sky to orange rule, green and red for right and wrong; Inter
+   LAYOUT: one centred column: title, mode and level pickers, the card */
+:root{color-scheme:light dark;--bg:light-dark(#F3F4F6,#0E1014);--card:light-dark(#FFFFFF,#181B21);--ink:light-dark(#111318,#ECEDEF);--mute:light-dark(#5B6170,#9AA0AB);--line:light-dark(#E3E5E9,#2A2F37);--dot:light-dark(#D4D7DD,#262A31);--soft:light-dark(#F6F7F9,#1F232A);--ok:#10B981;--bad:#EF4444;--acc:#3B82F6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg) radial-gradient(var(--dot) 1.2px,transparent 1.3px) 0 0/22px 22px;color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.rule{height:8px;background:linear-gradient(90deg,#63BBFA,#9BB7D9 50%,#B8A4CF 78%,#FFBF7D)}
+.wrap{max-width:780px;margin:0 auto;padding:clamp(22px,4vw,44px) max(4vw,16px) 56px}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0;letter-spacing:-.02em}
+.lede{color:var(--mute);margin:10px 0 0}
+.bar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin:26px 0 16px}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{font:600 15px Inter,sans-serif;min-height:42px;padding:0 16px;border-radius:10px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,36px);box-shadow:0 1px 0 var(--line),0 14px 34px -20px rgba(15,23,42,.28)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-bottom:14px}
+.tag{font-weight:600;color:var(--ink);background:var(--soft);border-radius:8px;padding:3px 10px}
+.real{background:#FEF3C7;color:#92400E}
+:root[data-theme=dark] .real{background:#3B2F14;color:#FCD34D}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .real{background:#3B2F14;color:#FCD34D}}
+.dots{display:flex;gap:5px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dots i.ok{background:var(--ok)}.dots i.bad{background:var(--bad)}.dots i.now{background:var(--acc)}
+.q{font-size:clamp(21px,3vw,26px);line-height:1.3;font-weight:600;margin:0 0 20px;text-wrap:pretty}
+.opts{display:grid;gap:10px}
+.opts.tf{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{text-align:left;font:500 17px/1.4 Inter,sans-serif;min-height:56px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tf .opt{text-align:center;font-weight:600}
+.opt:hover:not(:disabled){border-color:var(--mute)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--card))}
+.opt:disabled{cursor:default}
+.fb{margin-top:18px;padding:14px 16px;border-radius:14px;background:var(--soft);border-left:4px solid var(--mute)}
+.fb.ok{border-color:var(--ok)}.fb.bad{border-color:var(--bad)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.btn{font:600 16px Inter,sans-serif;min-height:46px;padding:0 20px;border-radius:12px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:3px solid #63BBFA;outline-offset:2px}
+.score{font-size:clamp(48px,9vw,72px);font-weight:700;line-height:1;margin:6px 0}
+.miss{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.miss li{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px}
+.miss b{display:block;margin-bottom:4px;font-size:16px}
+.sub{color:var(--mute);margin:-8px 0 18px}
+.lbl{font-size:14px;font-weight:600;color:var(--mute);margin:16px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:60px;padding:10px;border-radius:14px;border:1.5px dashed var(--line)}
+.placed{border-style:solid;background:color-mix(in srgb,var(--acc) 5%,var(--card))}
+.chip{font:500 16px Inter,sans-serif;min-height:42px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.chip b{color:var(--mute);margin-right:6px}
+.chip.fixed{cursor:default;opacity:.85}
+.chip.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card));opacity:1}
+.chip.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card));opacity:1}
+.empty{color:var(--mute);font-size:15px;padding:8px}
+.best{font-size:14px;color:var(--mute)}
+footer{margin-top:22px;font-size:14px;color:var(--mute)}
+@media(max-width:520px){.opts.tf{grid-template-columns:minmax(0,1fr)}.bar{flex-direction:column;align-items:stretch}.seg{justify-content:center}}
+@media(prefers-reduced-motion:no-preference){.card{animation:in .25s ease-out}@keyframes in{from{opacity:.5;transform:translateY(6px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="rule"></div>
+<div class="wrap">
+  <h1>FDE Study Arena</h1>
+  <p class="lede">Ten-question rounds, 120 questions in all, on the AI ideas that come up in every forward deployed conversation, plus a flow builder for all 35 workflow patterns. Pick a level and go.</p>
+  <div class="bar">
+    <div class="seg" id="modes"><button data-m="quiz">Quiz</button><button data-m="flow">Flow builder</button></div>
+    <div class="seg" id="levels"><button data-l="e">Easy</button><button data-l="m">Medium</button><button data-l="h">Hard</button><button data-l="x">Mixed</button></div>
+  </div>
+  <section class="card" id="game" aria-live="polite"></section>
+  <footer>Matches your Study Placemat and workflow diagrams in Figma. Best scores are saved in this browser.</footer>
+</div>
+<script>
+{
+const Q=[
+// EASY
+['e','mc','Basics','What does RAG actually do for a model?',['Looks up relevant documents and hands them to the model before it answers','Retrains the model on your documents overnight','Makes the model run faster on small hardware','Blocks harmful prompts'],0,'RAG means the model looks things up first, then answers using what it found. The model itself doesn\'t change.'],
+['e','tf','Basics','Fine-tuning is the best way to teach a model your company\'s latest facts.',0,1,'Facts change all the time. Retrieval keeps answers current and lets you cite the source. Fine-tuning is better for tone, format and behavior.'],
+['e','mc','Basics','Most AI model pricing is based on…',['Tokens, roughly pieces of words','Number of users','Minutes of compute','Number of API keys'],0,'You pay for tokens in and tokens out. That\'s why long prompts and long answers cost more.'],
+['e','tf','Basics','Turning the temperature down makes a model\'s answers more predictable.',0,0,'Low temperature means less randomness. Good for pulling facts out of documents; higher is fine for brainstorming.'],
+['e','mc','Basics','When a model gives a confident answer that\'s simply wrong, that\'s called…',['A hallucination','Overfitting','Drift','Latency'],0,'Hallucinations are why you ground answers in sources and test them.'],
+['e','tf','Agents','An agent decides its own next step, while a workflow follows steps you set in advance.',0,0,'That\'s the core difference. Use a workflow when you know the steps; use an agent when you can\'t predict them.'],
+['e','mc','Agents','What is MCP mainly used for?',['A standard way to connect models to tools and data','A way to compress models','A pricing plan','A kind of vector database'],0,'MCP (Model Context Protocol) is the plug that lets a model use your tools and systems in a standard way.'],
+['e','tf','Evals','Testing an AI system is only needed once, right before launch.',0,1,'Every prompt, model or data change can break something. Good teams test continuously.'],
+['e','mc','Safety','Which action most clearly needs a person to approve it before the agent goes ahead?',['Issuing a $2,000 refund','Summarizing a meeting','Drafting an email for someone to review','Searching the knowledge base'],0,'Anything costly or hard to undo gets a human sign-off.'],
+['e','mc','Safety','Prompt injection is when…',['Hidden instructions in some content trick the model into doing something it shouldn\'t','A prompt is too long','A user types too fast','The model\'s files get corrupted'],0,'The model can\'t always tell your instructions apart from text it reads, so attackers hide instructions in emails, pages and documents.'],
+['e','tf','Basics','Showing sources with each answer helps people trust and check what the AI says.',0,0,'Citations let people check the answer for themselves, which is huge for adoption.'],
+['e','mc','Basics','If another program needs to read the model\'s answer, you should ask the model for…',['A fixed format like JSON','A friendly paragraph','Bullet points','A longer answer'],0,'Structured output means your code can rely on the shape of the answer every time.'],
+['e','tf','Production','Showing the answer word by word as it\'s written makes the AI feel faster, even if the total time is the same.',0,0,'That\'s streaming. People judge speed by how fast the first words appear.'],
+['e','mc','FDE role','What\'s the core job of a Forward Deployed Engineer?',['Get AI working inside a real customer\'s environment and make it stick','Write research papers','Sell software licenses','Run the internal IT help desk'],0,'FDEs sit between the customer and the product: scope it, build it, ship it, get people using it.'],
+['e','tf','FDE role','If nobody uses the AI tool after launch, it still counts as a success as long as it works.',0,1,'Usage is the scoreboard. A working tool nobody uses has no value.'],
+['e','mc','Retrieval','Embeddings let you search documents by…',['Meaning','Exact spelling only','File size','Date only'],0,'Embeddings turn text into numbers that capture meaning, so a search for car can find vehicle.'],
+['e','mc','Basics','A model\'s context window is…',['How much text it can consider at once','The browser tab it runs in','A time limit per request','The number of people using it'],0,'Everything the model sees, including instructions, documents and chat history, has to fit in the window.'],
+['e','tf','Production','A smaller, cheaper model is often good enough for simple jobs like sorting support tickets.',0,0,'Save the big models for hard problems. Matching the model to the task is one of the easiest cost wins.'],
+['e','mc','Real world','A hospital wants staff to ask questions about its 300-page policy handbook and see where each answer came from. Best place to start?',['A basic RAG assistant that cites the handbook','Training a new model from scratch','An agent that clicks through screens','A fine-tuned model with no sources'],0,'Questions over a fixed set of documents with citations is textbook RAG.',1],
+['e','tf','Deployment','Air-gapped means the system has no connection to the internet.',0,0,'Common in defense and intelligence work. Everything, including the model, has to run locally.'],
+// MEDIUM
+['m','mc','Retrieval','People search for part number XJ-4410 and get unrelated results. What usually fixes this?',['Add keyword search alongside meaning-based search','Turn the temperature up','Write a longer system prompt','Switch to a bigger model'],0,'Meaning-based search is fuzzy with codes and acronyms. Hybrid search adds exact keyword matching.'],
+['m','tf','Retrieval','Reranking means pulling back a bigger set of results, then re-sorting them so the best ones rise to the top.',0,0,'Grab the top 50 cheaply, then let a sharper model pick the best 5. Big jump in accuracy for little cost.'],
+['m','mc','Models','What\'s the usual order to try when a model isn\'t doing what you need?',['Better prompting, then RAG, then fine-tuning','Fine-tuning, then RAG, then prompting','RAG, then fine-tuning, then prompting','Always fine-tune first'],0,'Start cheap and fast. Only fine-tune once prompting and retrieval can\'t get you there.'],
+['m','mc','Evals','Using one model to grade another model\'s answers works best when…',['You first check its grades against human ratings','You never look at its grades','It only grades its own answers','You use it instead of any test set'],0,'An AI judge is only as good as its calibration. Spot-check it against people first.'],
+['m','tf','Evals','A test set for your AI should be made of invented examples so it stays clean.',0,1,'Use real customer tasks and real failures. Invented examples miss the messy cases that actually break things.'],
+['m','mc','Production','Prompt caching saves the most money when…',['The beginning of your prompt stays the same across calls','Every prompt is completely different','You send lots of images','Temperature is high'],0,'Keep the fixed instructions and documents at the front so they can be reused instead of re-processed.'],
+['m','mc','Agents','A support bot handles billing, tech problems and sales questions. Which pattern fits?',['Routing to a specialist for each type','GraphRAG','Distillation','Cache-augmented generation'],0,'Clear categories mean you sort first, then hand off. Always include a path to a human.'],
+['m','tf','Security','Permission-aware retrieval means the assistant only pulls documents the person asking is allowed to see.',0,0,'Without it, someone in sales could see HR files through the chatbot. Security teams check this first.'],
+['m','mc','Data','Many company RAG projects go wrong before search even starts. The usual reason?',['Scanned PDFs and tables were read in badly','The model was too smart','There were too many users','The interface looked dated'],0,'Garbage in, garbage out. Fixing document parsing often helps more than any model change.'],
+['m','mc','Agents','When you don\'t know up front how many subtasks a job needs, which pattern fits?',['A lead agent that plans and hands work to helper agents','A fixed chain of prompts','Simple routing','Caching the whole corpus'],0,'That\'s orchestrator-workers. The lead figures out the plan as it goes.'],
+['m','tf','Models','LoRA lets you fine-tune cheaply by training a small add-on instead of the whole model.',0,0,'Smaller, faster, cheaper, and you can swap add-ons for different tasks.'],
+['m','mc','Production','In production, tracing means…',['Recording every model call, tool call and lookup so you can see what happened','Drawing architecture diagrams','Tracking employee hours','Logging users out after a while'],0,'When something goes wrong, traces show exactly which step broke.'],
+['m','mc','Production','A company uses several AI vendors and wants one place to strip personal data and switch models if one goes down. That\'s a…',['Model gateway','Vector database','Prompt chain','Test set'],0,'A gateway sits in front of every model and handles policy, caching, routing and fallbacks.'],
+['m','tf','Retrieval','Loading the whole knowledge base into the prompt works best when it\'s small and rarely changes.',0,0,'That\'s cache-augmented generation. No search pipeline needed if everything fits.'],
+['m','mc','Agents','A writer agent drafts copy, a second step grades it against brand rules and sends it back if it misses. Which pattern?',['Evaluator-optimizer','Parallelization','Routing','Basic RAG'],0,'Generate, grade, revise. It works well when good can be clearly described. Cap the retries.'],
+['m','mc','Security','An agent books meetings on people\'s calendars. Safest setup?',['It acts as each user with limited, short-lived permissions','One shared admin account for everyone','The user\'s password stored in the prompt','No sign-in at all'],0,'The agent should only ever be able to do what that person could do, and every action traces back to them.'],
+['m','tf','Data','A text-to-SQL agent should run any query the model writes, since checking it slows things down.',0,1,'Always validate first: read-only, size limits, allowed tables. One bad query can take down a warehouse.'],
+['m','mc','Real world','A bank\'s pilot works well, but the monthly bill is huge and most questions are simple FAQs. First move?',['Cache repeat questions and send easy ones to a smaller model','Switch everything to the largest model','Turn off logging','Buy more servers'],0,'Most of the bill is easy traffic. Caching plus smart routing usually cuts cost sharply without hurting quality.',1],
+['m','mc','Real world','A city government wants to ask what the big recurring themes are across 10 years of meeting minutes. Which approach handles that best?',['GraphRAG, which builds summaries across the whole collection','Basic top-5 search','A fixed prompt chain','A computer-use agent'],0,'Theme questions need the big picture across everything. Plain search only sees a few chunks at a time.',1],
+['m','tf','Agents','A ReAct agent loops through think, act, observe until it reaches an answer.',0,0,'Reason, use a tool, look at the result, repeat. Always set a step limit.'],
+// HARD
+['h','mc','Security','Which of these is indirect prompt injection?',['A web page the agent reads has hidden text telling it to email out customer data','A user types a rude message','The model writes a very long answer','An API key expires'],0,'Indirect means the attack rides in on content the agent reads, not on what the user types.'],
+['h','mc','Security','Which combination best reduces the risk of indirect injection?',['Treat outside content as untrusted, limit tool permissions, require approval to send data out','Use a bigger model','Raise the temperature','Write a longer system prompt'],0,'No single fix works. Layer it: isolate untrusted text, least privilege, a human gate on anything leaving the building.'],
+['h','tf','Models','DPO trains on pairs of better and worse answers without needing a separate reward model.',0,0,'That\'s why DPO is popular: simpler and more stable than classic RLHF with PPO.'],
+['h','mc','Models','What makes RLVR (reinforcement learning with verifiable rewards) different?',['Rewards come from automatic checks, like tests passing or math being correct','Rewards come from social media likes','There are no rewards','Rewards come from cost savings'],0,'If you can check the answer automatically, you can train on it at scale. Big driver of reasoning models.'],
+['h','mc','Models','In distillation, the small student model learns from…',['Examples generated by a larger teacher model','Random internet text only','Its own guesses with no feedback','Customer passwords'],0,'You pay frontier prices once to make the training data, then run a cheap model forever. Check the provider\'s terms first.'],
+['h','tf','Evals','An AI judge that scores answers higher than human reviewers do is fine to use as long as it\'s consistent.',0,1,'Consistently wrong is still wrong. Recalibrate it against human ratings before trusting it.'],
+['h','mc','Production','A three-hour background agent crashes at step 40 of 60. With checkpoints, it should…',['Pick up again from step 40','Start over from step 1','Skip the remaining steps','Email someone to finish by hand'],0,'Saving state after every step is what makes long-running agents survivable.'],
+['h','mc','Production','The biggest risk when retrying a failed step in a long-running agent is…',['Doing something twice, like sending the same invoice again','Using too few tokens','Temperature drifting','Losing the color theme'],0,'Design steps so running them twice is harmless, or check before acting.'],
+['h','tf','Deployment','In a regulated government deal, the sensitivity of the data should decide where the model runs.',0,0,'Public cloud, private cloud or fully offline: the data classification decides that, not the demo.'],
+['h','mc','Models','A workload mixes quick lookups with hard analysis. Best way to control cost and speed?',['Set the thinking effort by difficulty and raise it only when a check fails','Always use maximum reasoning','Never use reasoning models','Pick the effort level at random'],0,'Most requests don\'t need deep thinking. Spend it where it changes the answer.'],
+['h','mc','Agents','Which statement about MCP and A2A is right?',['MCP connects an agent to tools and data; A2A lets agents work with other agents','Both are vector databases','A2A replaces MCP','MCP is only for voice'],0,'Think of MCP as agent-to-tool and A2A as agent-to-agent. They work together.'],
+['h','tf','Retrieval','Recall at k measures how often the right document shows up in the top k search results.',0,0,'If the right document never makes the top k, the model can\'t use it, no matter how good it is.'],
+['h','mc','Evals','Your test scores keep climbing but customers say nothing has improved. Most likely cause?',['You\'ve tuned to the test set and it no longer reflects real use','The model got smarter','Customers are wrong','Logging is turned off'],0,'Refresh the test set with real recent failures, or you end up optimizing for the test instead of the job.'],
+['h','mc','Agents','When should you reach for a computer-use agent that clicks through screens?',['Only when the system has no API or connector','Always, since it\'s the most flexible','For document search','To replace RAG'],0,'Clicking through a UI is slow and fragile. It\'s a last resort for legacy systems.'],
+['h','mc','Production','What\'s the main risk of a semantic cache?',['Giving an old answer to a question that only looks similar','Using too much memory','Making responses slower','Blocking new users'],0,'A refund question about Canada and one about the US look alike but need different answers. Tune the similarity threshold carefully.'],
+['h','tf','Models','Quantizing a model, say to 4-bit, shrinks it and speeds it up, sometimes with a small loss in quality.',0,0,'Usually a great trade for serving open models on your own hardware. Always re-test after.'],
+['h','mc','Real world','A defense agency has classified documents and no internet access. Which setup fits?',['An open-weight model on their own servers with local search and no outside connections','A public API with zero data retention','A standard SaaS chatbot','A browser extension'],0,'Nothing can leave the building, so the model, search and documents all run locally. Plan for accreditation early.',1],
+['h','mc','Real world','An insurer wants claim forms turned into records in its system with no silent mistakes. What\'s the key design choice?',['Extract into a fixed schema, validate it, and send low-confidence fields to a person','Write one free-text summary per claim','Fine-tune a model first','Have the model email the adjuster'],0,'The danger is a wrong field nobody notices. Validation plus confidence-based review catches it.',1],
+['h','mc','Real world','A new customer\'s CEO wants AI used everywhere. What\'s your first move as an FDE?',['Pick one workflow, measure how it runs today, and agree on one metric to improve','Build an agent platform for every department','Buy as many GPUs as possible','Train all staff on prompt writing'],0,'Narrow beats broad. One workflow, one baseline, one metric gets you a win you can build on.',1],
+['h','tf','Retrieval','GraphRAG is usually cheaper to set up than standard RAG.',0,1,'Building the graph and summaries costs a lot more up front. Use it when you need big-picture or multi-step answers.'],
+// EASY additions
+["e","mc","Basics","What is a prompt?",["The instructions and input you give the model","The data the model was trained on","The answer the model gives back","A type of server"],0,"Everything you send the model is the prompt: your instructions, any documents, and the question."],
+["e","tf","Basics","A system prompt sets the ground rules the model follows for the whole conversation.",0,0,"Role, tone, rules and output format usually live in the system prompt."],
+["e","mc","Basics","Few-shot prompting means…",["Including a few examples of what a good answer looks like","Limiting the answer to a few words","Running a few models at once","Asking only a few questions"],0,"Showing two or three examples is one of the fastest ways to get consistent output."],
+["e","tf","Retrieval","A vector database stores text as numbers that capture meaning, so it can find similar content fast.",0,0,"That's the engine behind meaning-based search in most RAG systems."],
+["e","mc","Retrieval","In RAG, chunking means…",["Splitting long documents into smaller pieces before indexing","Compressing the model","Deleting old files","Grouping users by team"],0,"Search works on pieces, not whole documents, so how you split them matters a lot."],
+["e","tf","Agents","Function calling lets a model ask your code to run a tool, like looking up an order.",0,0,"The model picks the tool and fills in the details. Your code actually runs it."],
+["e","mc","Agents","Which is the best example of a tool an agent might use?",["Looking up a customer record in Salesforce","The model's temperature setting","The context window","A token"],0,"Tools are actions or lookups in real systems: search, CRM, email, databases."],
+["e","tf","Safety","Guardrails can check both what goes into the model and what comes out of it.",0,0,"Input guardrails catch bad requests; output guardrails catch leaks and policy problems."],
+["e","mc","Safety","PII stands for…",["Personally identifiable information","Private internal index","Prompt input instruction","Public information interface"],0,"Names, addresses, account numbers and the like. Customers will ask how you protect it."],
+["e","tf","Evals","A golden dataset is a set of example questions with known good answers, used to test the AI.",0,0,"It's your answer key. Every change gets checked against it."],
+["e","mc","Production","Latency is…",["How long it takes to get a response","How much each request costs","How accurate the answer is","How many people use the tool"],0,"Slow tools don't get used. Latency is one of the first complaints in any pilot."],
+["e","tf","Models","Open-weight models can be downloaded and run on your own servers.",0,0,"That's why they show up in privacy-sensitive and offline deployments."],
+["e","mc","Models","A multimodal model can…",["Work with text, images and sometimes audio","Only read text","Only work in one language","Only write code"],0,"Think reading a scanned form, describing a photo, or talking out loud."],
+["e","tf","FDE role","An FDE should agree with the customer on how success will be measured before building anything.",0,0,"No agreed metric means no way to prove the project worked."],
+["e","mc","FDE role","Early in an engagement, a prototype's main job is to…",["Show value fast so the customer can react to something real","Be ready for production","Replace the customer's existing systems","Impress investors"],0,"A working demo surfaces real requirements faster than any meeting."],
+["e","tf","Basics","A model automatically remembers everything from your past conversations every time you call it.",0,1,"Each call starts fresh. Memory has to be built in by saving and loading what matters."],
+["e","mc","Basics","Why show users which documents an answer came from?",["So they can check it and trust it","To make the answer longer","To lower the cost","To hide mistakes"],0,"Sources turn a black box into something people can verify."],
+["e","tf","Deployment","Some customers require that their data is never used to train the vendor's models.",0,0,"Zero data retention and no-training terms come up in almost every enterprise deal."],
+["e","mc","Real world","A small shop wants an assistant that answers questions about hours, returns and shipping from a five-page FAQ. Simplest approach that works?",["Put the whole FAQ in the prompt","Build a full search pipeline with a knowledge graph","Train a custom model","Use an agent that clicks through the website"],0,"Small content that rarely changes fits in the prompt. No search pipeline needed.",1],
+["e","mc","Real world","Associates at a law firm are pasting client documents into a public chatbot. What should the firm set up instead?",["An approved enterprise AI tool with data protections and access controls","A ban on computers","Nothing, it's fine","Personal accounts for everyone"],0,"People will use AI either way. Give them a safe, approved option.",1],
+// MEDIUM additions
+["m","mc","Retrieval","Why does chunk size matter in RAG?",["Too small loses context; too big buries the answer in noise","Bigger is always better","It only affects cost","It changes the model's personality"],0,"There's a sweet spot, and it depends on the documents. Test a few sizes."],
+["m","tf","Retrieval","Tagging chunks with details like date, department and document type lets you filter results before the model sees them.",0,0,"Metadata filters are cheap and make answers far more relevant."],
+["m","mc","Context","Context engineering is mainly about…",["Deciding what goes into the model's window, and in what order","Designing logos","Training new models","Writing marketing copy"],0,"The right information, in the right order, at the right cost. Often matters more than prompt wording."],
+["m","tf","Context","When a long conversation fills the context window, summarizing older parts is a common way to keep going.",0,0,"Called compaction. Keep what matters, drop the rest."],
+["m","mc","Agents","Prompt chaining works best when…",["The task splits cleanly into fixed steps","You don't know the steps ahead of time","You need to search the web","You're working with images"],0,"Outline, then draft, then polish. Each step is simpler and easier to check."],
+["m","mc","Agents","Running several agents on parts of a task at the same time and combining their results is called…",["Parallelization","Routing","Distillation","Caching"],0,"Faster, and you can also use it for voting when you want more confidence."],
+["m","tf","Agents","Plan-and-execute agents write a plan first, then work through it step by step, updating it as they go.",0,0,"Good for long, multi-step goals. Watch out for plans going stale."],
+["m","mc","Evals","Which metric best tells you whether a RAG answer actually comes from the retrieved documents?",["Groundedness","Latency","Token count","Uptime"],0,"Groundedness checks that every claim is backed by the sources."],
+["m","tf","Evals","An A/B test compares a new version against the current one using real traffic.",0,0,"The cleanest way to prove a change actually helped."],
+["m","mc","Evals","Which kind of check should you run first because it's cheapest and most reliable?",["Simple rule-based checks, like valid format or correct numbers","An AI judge","Expert human review","Customer surveys"],0,"Catch the obvious failures with code first. Save judges and experts for the subtle stuff."],
+["m","tf","Models","Fine-tuning is a good fit when you need the model to consistently follow a specific format or tone.",0,0,"Behavior and format, yes. New facts, use retrieval."],
+["m","mc","Models","A common reason to pick an open-weight model over a hosted API is…",["Keeping data fully in-house","It's always smarter","No hardware needed","It never needs updates"],0,"Control and privacy, at the cost of running it yourself."],
+["m","mc","Production","An assistant sometimes takes 20 seconds to answer. Which changes usually help most?",["Stream the answer, cache the fixed part of the prompt, use a smaller model where possible","Add more instructions","Raise the temperature","Log less"],0,"Latency is usually fixed by doing less work and showing progress sooner."],
+["m","tf","Production","Rate limits cap how many requests you can send in a period, so production systems need retries with backoff.",0,0,"Back off and try again instead of hammering the API."],
+["m","mc","Security","Least privilege means…",["The agent gets only the access it needs for the task","Every agent gets admin rights","Users share one password","No logging"],0,"If the agent gets tricked, least privilege limits the damage."],
+["m","tf","Security","Logs that record what an agent did and on whose behalf are important for regulated customers.",0,0,"Audit trails are usually a hard requirement in finance, health and government."],
+["m","mc","Data","Why write results back into the customer's own system instead of only showing them in chat?",["So the work lands where the business actually runs","It looks nicer","It uses fewer tokens","It avoids testing"],0,"Value shows up when the record is updated, not when someone reads a chat."],
+["m","mc","Deployment","Which of these lets a company use frontier-class models inside its own cloud account?",["Azure OpenAI, AWS Bedrock or Google Vertex","A public consumer chatbot","A browser plugin","A shared spreadsheet"],0,"Private cloud access is the default for most regulated enterprises."],
+["m","mc","Real world","Factory technicians need answers from equipment manuals while their hands are busy. Best interface to pilot?",["A voice assistant grounded in the manuals","A desktop dashboard","An email bot","A printed FAQ"],0,"Match the interface to how people actually work.",1],
+["m","mc","Real world","Leadership asks whether the new returns assistant is working. What do you report?",["Resolution rate, time saved, satisfaction and cost per conversation versus before","How many prompts you wrote","Which model you used","Total tokens used"],0,"Report business outcomes against the baseline, not technical activity.",1],
+// HARD additions
+["h","mc","Retrieval","Reciprocal rank fusion (RRF) is used to…",["Merge ranked lists from different searches into one","Compress embeddings","Encrypt documents","Speed up training"],0,"It's the usual way hybrid search combines keyword and meaning-based results."],
+["h","tf","Retrieval","A reranker that reads the question and document together is more accurate than embedding search, but too slow to run on the whole collection.",0,0,"That's why you retrieve broadly first, then rerank a short list."],
+["h","mc","Context","Why put fixed instructions and documents at the start of a prompt and the changing question at the end?",["So prompt caching can reuse the unchanged start","Models read backwards","It's legally required","It lowers accuracy on purpose"],0,"Caching works on the prefix. Keep the stable part stable."],
+["h","tf","Context","Stuffing as many documents as possible into a long context window always improves answers.",0,1,"More noise, more cost, and models can miss details buried in the middle. Curate what goes in."],
+["h","mc","Models","Reward hacking is when…",["The model finds a way to score well on the reward without actually doing the task well","Someone steals the rewards","The model gets paid","Costs go up"],0,"If the reward can be gamed, the model will find the shortcut. Design rewards carefully."],
+["h","mc","Models","GRPO stands out because it…",["Compares a group of sampled answers to each other instead of needing a separate value model","Uses no training data","Only works on images","Replaces evaluation"],0,"Simpler and cheaper reinforcement learning, popular for training reasoning models."],
+["h","tf","Models","A distilled small model usually keeps quality on the narrow task it was trained for, not across everything.",0,0,"Distillation makes a specialist, not a generalist."],
+["h","mc","Evals","Position bias in an AI judge means it…",["Tends to favor whichever answer it sees first","Grades faster","Refuses to grade","Only works in English"],0,"Swap the order and average the scores to cancel it out."],
+["h","tf","Evals","Strong offline testing before release means you don't need monitoring in production.",0,1,"Real users always find cases your test set missed. You need both."],
+["h","mc","Production","A semantic cache, a model router and fallbacks usually live in which layer?",["The model gateway","The vector database","The user interface","The training pipeline"],0,"The gateway is the front door every request passes through."],
+["h","mc","Production","An agent step is idempotent when…",["Running it twice has the same effect as running it once","It runs faster","It never fails","It needs human approval"],0,"Essential for safe retries. Charging a card twice is the classic failure."],
+["h","tf","Production","A dead-letter queue holds tasks that failed too many times so a person can look at them.",0,0,"Failures go somewhere visible instead of disappearing."],
+["h","mc","Security","Spotlighting untrusted content means…",["Clearly marking outside text so the model treats it as data, not instructions","Highlighting it for users","Deleting it","Translating it"],0,"It helps the model tell your instructions apart from text it happens to read."],
+["h","mc","Security","An agent can read a user's email and also send messages to any address. Which single change cuts the most risk?",["Require approval or an allowlist for outbound messages","Use a bigger model","Write a longer prompt","Turn on streaming"],0,"Reading untrusted content plus unrestricted sending is the classic data-leak combo. Close the exit."],
+["h","tf","Security","OAuth on-behalf-of lets an agent call APIs with the signed-in user's permissions instead of a shared account.",0,0,"Every action traces back to a real person with real limits."],
+["h","mc","Deployment","FedRAMP and DoD Impact Levels (IL4 to IL6) are…",["US government security authorizations for which cloud services agencies can use","Model benchmarks","Pricing tiers","Open-source licenses"],0,"In federal work, the authorization level often decides the architecture."],
+["h","mc","Agents","A common reason multi-agent systems fail in production is…",["Errors and miscommunication pile up across handoffs","Too few agents","Models are too small","Too much logging"],0,"Every handoff is a chance to lose context. Fewer, well-defined agents usually win."],
+["h","tf","Agents","A2A is mainly about letting one agent discover another agent and hand it work, even across vendors.",0,0,"MCP is agent-to-tool. A2A is agent-to-agent."],
+["h","mc","Real world","A pharma company wants an assistant over clinical trial documents, and regulators will ask how each answer was produced. What matters most?",["Citations to source passages, plus full traces and audit logs","The fastest model available","Creative writing ability","Using as few documents as possible"],0,"In regulated work, being able to show your work is the product.",1],
+["h","mc","Real world","A pilot wowed the steering committee, but three months after launch only 8 percent of staff use it. Best next move?",["Talk to non-users, fix the biggest friction, and run training with a champions network","Add more features","Switch to a different model","Cancel the project"],0,"Low adoption is usually a workflow problem, not a model problem.",1]
+];
+const F=[
+['01','Standard RAG','Answer questions from your documents, with sources','Split documents into chunks → Turn chunks into embeddings → Store them in a vector index → Find chunks that match the question → Answer with citations','Fine-tune the model'],
+['02','Advanced RAG','Sharper answers by rewriting, reranking and fact-checking','Rewrite the question → Retrieve the top 50 → Rerank to the best few → Write the answer → Check for made-up claims','Send it to a human approver'],
+['03','Hybrid RAG','Catch exact terms like part numbers and acronyms','Plan the search → Run meaning and keyword search → Merge the result lists → Rerank → Answer','Precompute the cache'],
+['04','GraphRAG','Big-picture answers across a whole collection','Pull out people, places and topics → Group related ones into communities → Summarize each community → Pick local or global search → Answer','Take a screenshot'],
+['05','Agentic RAG','Let an agent decide where to look','Read the question → Pick the best source → Grade what came back → Answer, or search again','Train a reward model'],
+['06','Context and memory','Remember what matters across a long session','Load saved memory → Assemble the context → Agent works with tools → Check the token budget → Save new memories','Retrain the model'],
+['07','Cache-augmented generation','Skip search when everything fits in the prompt','Load the whole knowledge base → Cache it once → User asks a question → Check the cache is still fresh → Answer','Rerank the top 50'],
+['08','Prompt chaining','Break a fixed task into simple steps','Write an outline → Check the outline → Write the draft → Polish the draft','Search the web'],
+['09','Routing','Send each request to the right specialist','Safety check the request → Classify it → Route to the right agent → Resolve it','Quantize the model'],
+['10','Parallelization','Split the work and run it at the same time','Split the task into parts → Agents work on parts at the same time → Collect all the results → Combine into one answer → Final review','Wait for each agent in turn'],
+['11','Orchestrator-workers','A lead agent splits up open-ended work','Lead agent makes a plan → Helper agents do the subtasks → Combine their results → Check if the goal is met','Load the whole corpus into the prompt'],
+['12','Evaluator-optimizer','Draft, grade, improve','Write a draft → Grade it against the rubric → Approve or send back to revise → Escalate if it keeps failing','Classify by intent'],
+['13','ReAct tool agent','Think, act, look, repeat','Safety check the request → Think about the next move → Use a tool → Look at the result → Safety check the answer → Respond','Distill a student model'],
+['14','Plan-and-execute','Make a plan, then work through it','Write the plan → Pick the next step → Do the step → Check the result → Update the plan','Route by intent'],
+['15','Human-in-the-loop approval','A person signs off on risky actions','Agent proposes an action → Check it against policy → Person approves → Carry it out → Log it','Rerank the results'],
+['16','Post-training','Shape how a model behaves','Start from a base model → Supervised fine-tuning → Collect a reward signal → Optimize with PPO, GRPO or DPO → Run the eval suite','Check the semantic cache'],
+['17','Fine-tune an open model','Customize a model you host yourself','Prepare the training data → Pick an open-weight model → Fine-tune with LoRA → Compare against the baseline → Shrink it and serve it','Take a screenshot'],
+['18','Model gateway','One front door for every model','Strip personal data → Check the cache → Pick the right model → Quality check → Respond','Split documents into chunks'],
+['19','Improvement flywheel','Keep getting better after launch','Live traffic comes in → Record traces → Run automatic tests → Human review of failures → Add them to the test set → Improve the system','Pick the file type'],
+['20','Agents working together','Agents using tools and other agents','Host agent takes the goal → Delegate to a specialist or partner agent → Call tools over MCP → Merge the results → Safety check the output','Quantize the model'],
+['21','Document ingestion','Get messy files ready for search','Connect to the sources → Sort by file type → Read and clean the content → Tag owners and access → Quality check → Add to the index','Stream the answer'],
+['22','Permission-aware search','Only show what the user is allowed to see','Identify the user → Search only what they can access → Double-check access on each result → Answer','Generate synthetic data'],
+['23','Structured extraction','Turn documents into clean records','Read the document → Fill in the form fields → Validate the fields → Check confidence → Save to the system','Rewrite the question'],
+['24','Text-to-SQL','Plain-English questions over a database','Look up table definitions → Write the SQL → Validate it → Run it → Explain the answer','Take a screenshot'],
+['25','Prompt injection defense','Stop hidden instructions from hijacking an agent','Screen the input → Mark outside content as untrusted → Agent works with limited tools → Approve or block risky actions → Check the output','Give the agent admin access'],
+['26','Release gate','No change ships without passing tests','Make a change → Run the test set → Grade the results → Compare to the baseline → Release to a few users first','Skip testing for small changes'],
+['27','Durable background agent','Long jobs that survive crashes','An event kicks it off → Load saved progress → Do one step → Save progress → Repeat until done','Start over from the first step'],
+['28','Delegated sign-in','The agent acts as the user, safely','User signs in → Exchange for a limited token → Agent plans the action → Check the token has the right scope → Call the tool as the user','Use a shared admin account'],
+['29','Cost and speed','Spend big-model money only where it matters','Check the cache → Judge how hard it is → Send to a small or big model → Confidence check → Stream the answer','Always use the biggest model'],
+['30','Deployment choices','Decide where the model runs','Classify the data → Choose SaaS, private cloud or air-gapped → Compliance review → Set up network and keys → Go live','Launch the demo first'],
+['31','Computer-use agent','Operate apps that have no API','Take a screenshot → Decide the next click → Act inside a sandbox → Look at the new screen','Call the API directly'],
+['32','Realtime voice agent','Talk with customers live','Detect when the caller stops talking → Speech model responds → Work out what they need → Answer, use a tool or hand off → Save a call summary','Process calls in an overnight batch'],
+['33','Distillation','Teach a small model using a big one','Write seed tasks → Big model writes examples → Filter for the good ones → Train the small model → Test it against the big one','Route to a human agent'],
+['34','Reasoning budget','Think harder only when it is needed','Judge how hard the request is → Set the thinking effort → Model answers → Verify the answer → Raise the effort if it fails','Always use maximum effort'],
+['35','FDE engagement','From customer problem to real results','Discovery → Quick prototype → Pilot against a baseline → Harden for production → Train people and drive adoption → Measure ROI','Build for every department at once']
+];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const NAME={e:'Easy',m:'Medium',h:'Hard',x:'Mixed'};
+let best={}; try{best=JSON.parse(localStorage.getItem('fde-arena-best'))||{}}catch(e){}
+let seen=new Set(); try{seen=new Set(JSON.parse(localStorage.getItem('fde-arena-seen'))||[])}catch(e){}
+const saveBest=()=>{try{localStorage.setItem('fde-arena-best',JSON.stringify(best))}catch(e){}};
+let mode='quiz', level='e', round=null, fl=null;
+
+function setPressed(){document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===level))}
+function start(){setPressed(); mode==='quiz'?newRound():newFlow()}
+
+/* QUIZ */
+function newRound(){
+  const pool=Q.filter(q=>level==='x'||q[0]===level);
+  const fresh=list=>{const u=list.filter(q=>!seen.has(q[3]));return u.length?shuffle(u).concat(shuffle(list.filter(q=>seen.has(q[3])))):shuffle(list)};
+  const real=fresh(pool.filter(q=>q[7])).slice(0,level==='x'?3:2), rest=fresh(pool.filter(q=>!q[7])).slice(0,10-real.length);
+  if(pool.every(q=>seen.has(q[3])))pool.forEach(q=>seen.delete(q[3]));
+  [...real,...rest].forEach(q=>seen.add(q[3])); try{localStorage.setItem('fde-arena-seen',JSON.stringify([...seen]))}catch(e){}
+  round={qs:shuffle([...rest,...real]).map(q=>{if(q[1]==='tf')return {q,opts:['True','False'],ans:q[5]};const o=shuffle(q[4].map((t,i)=>({t,ok:i===q[5]})));return {q,opts:o.map(x=>x.t),ans:o.findIndex(x=>x.ok)}}),i:0,res:[]};
+  showQ();
+}
+function dots(){return '<span class="dots">'+round.qs.map((_,j)=>`<i class="${j<round.res.length?(round.res[j]?'ok':'bad'):j===round.i?'now':''}"></i>`).join('')+'</span>'}
+function showQ(){
+  const it=round.qs[round.i], q=it.q;
+  $('#game').innerHTML=`<div class="top"><span>Question ${round.i+1} of ${round.qs.length} · ${NAME[q[0]]}</span>${dots()}</div>
+  <div class="top" style="justify-content:flex-start"><span class="tag ${q[7]?'real':''}">${q[7]?'Real-world scenario':esc(q[2])}</span>${q[1]==='tf'?'<span>True or false?</span>':''}</div>
+  <p class="q">${esc(q[3])}</p>
+  <div class="opts ${q[1]==='tf'?'tf':''}">${it.opts.map((o,j)=>`<button class="opt" data-i="${j}">${esc(o)}</button>`).join('')}</div><div id="fb"></div>`;
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.i));
+}
+function answer(j){
+  const it=round.qs[round.i], ok=j===it.ans; round.res.push(ok);
+  document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(k===it.ans)b.classList.add('ok');else if(k===j)b.classList.add('bad')});
+  $('.dots').outerHTML=dots();
+  const last=round.i===round.qs.length-1;
+  $('#fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><b>${ok?'Nice.':'Not quite.'}</b> ${esc(it.q[6])}</div><div class="row"><button class="btn" id="nx">${last?'See my score':'Next question'}</button></div>`;
+  $('#nx').onclick=()=>{if(last)finish();else{round.i++;showQ()}}; $('#nx').focus();
+}
+function finish(){
+  const n=round.res.filter(Boolean).length, prev=best[level]||0; if(n>prev){best[level]=n;saveBest()}
+  const msg=n>=9?'You know this cold.':n>=7?'Solid. Review the few you missed.':n>=5?'Getting there. Run it again.':'Good start. Try another round on this level.';
+  const miss=round.qs.filter((_,j)=>!round.res[j]);
+  const nextL={e:'m',m:'h'}[level];
+  $('#game').innerHTML=`<div class="top"><span>${NAME[level]} round complete</span>${dots()}</div><div class="score">${n} / ${round.qs.length}</div><p class="q" style="margin:0 0 4px">${msg}</p><p class="best">Best on ${NAME[level]}: ${Math.max(n,prev)} / 10</p>
+  ${miss.length?`<div class="lbl">Worth another look</div><ul class="miss">${miss.map(it=>`<li><b>${esc(it.q[3])}</b>Answer: ${esc(it.opts[it.ans])}. ${esc(it.q[6])}</li>`).join('')}</ul>`:''}
+  <div class="row"><button class="btn" id="again">Play again</button>${nextL&&n>=7?`<button class="btn ghost" id="up">Try ${NAME[nextL]}</button>`:''}</div>`;
+  $('#again').onclick=newRound; if($('#up'))$('#up').onclick=()=>{level=nextL;start()};
+}
+
+/* FLOW BUILDER */
+let lastFlow=null;
+function newFlow(){
+  const len=f=>f[3].split('→').length;
+  let pool=level==='e'?F.filter(f=>len(f)<=5):level==='m'?F.filter(f=>len(f)>=5):F;
+  if(pool.length>1)pool=pool.filter(f=>f!==lastFlow);
+  const f=pool[Math.floor(Math.random()*pool.length)]; lastFlow=f;
+  const steps=f[3].split('→').map(s=>s.trim());
+  let items=steps.map((s,i)=>({s,i}));
+  const fixed=level==='e'?[items.shift()]:[];
+  const decoy=level==='h'||(level==='x'&&Math.random()<.5);
+  if(decoy)items.push({s:f[4],i:-1});
+  fl={f,steps,fixed,pool:shuffle(items),placed:[],done:false,decoy,marks:null};
+  drawFlow();
+}
+function drawFlow(){
+  const {f,steps,fixed,pool,placed,done,decoy,marks}=fl, all=[...fixed,...placed], need=steps.length-fixed.length;
+  const ready=placed.length>=need&&!done;
+  const chipCls=k=>k<fixed.length?'fixed':marks?(marks[k-fixed.length]?'ok':'bad'):'';
+  $('#game').innerHTML=`<div class="top"><span>Flow builder · ${NAME[level]}</span><span>Pattern ${f[0]}</span></div>
+  <p class="q" style="margin-bottom:6px">${esc(f[1])}</p><p class="sub" style="margin:0 0 4px">${esc(f[2])}</p>
+  <p class="sub" style="margin:8px 0 0">Tap the steps in order. Tap a placed step to put it back.${decoy?' One step does not belong in this flow, so leave it out.':''}${fixed.length?' The first step is already in place.':''}</p>
+  <div class="lbl">Your flow · ${placed.length} of ${need} placed</div><div class="chips placed">${all.length?all.map((x,k)=>`<button class="chip ${chipCls(k)}" ${k>=fixed.length&&!done?`data-r="${k-fixed.length}"`:'disabled'}><b>${k+1}</b>${esc(x.s)}</button>`).join(''):'<span class="empty">Nothing placed yet</span>'}</div>
+  <div class="lbl">Steps</div><div class="chips">${pool.length?pool.map((x,k)=>`<button class="chip" ${done?'disabled':`data-a="${k}"`}>${esc(x.s)}</button>`).join(''):'<span class="empty">All placed</span>'}</div>
+  <div id="fb"></div><div class="row"><button class="btn" id="ck" ${ready?'':'disabled'}>Check my flow</button>${done?'':'<button class="btn ghost" id="clr">Clear</button>'}<button class="btn ghost" id="nf">${done?'Next flow':'Skip'}</button></div>`;
+  if(!done){
+    document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{fl.placed.push(fl.pool.splice(+b.dataset.a,1)[0]);drawFlow()});
+    document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{fl.pool.push(fl.placed.splice(+b.dataset.r,1)[0]);drawFlow()});
+    $('#clr').onclick=()=>{fl.pool=shuffle([...fl.pool,...fl.placed]);fl.placed=[];drawFlow()};
+    $('#ck').onclick=checkFlow;
+  }
+  $('#nf').onclick=newFlow;
+}
+function checkFlow(){
+  const {steps,fixed,placed,f}=fl, off=fixed.length;
+  fl.marks=placed.map((x,k)=>x.i>=0&&x.s===steps[k+off]);
+  const usedDecoy=placed.some(x=>x.i<0), ok=placed.length===steps.length-off&&fl.marks.every(Boolean);
+  fl.done=true; drawFlow();
+  const right=fl.marks.filter(Boolean).length;
+  $('#fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><b>${ok?'Spot on.':`${right} of ${steps.length-off} in the right spot.`}</b> ${usedDecoy?`${esc(f[4])} doesn't belong in this flow. `:''}${ok?'':'The right order is: '}${esc(steps.join(' → '))}</div>`;
+}
+
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;start()});
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{level=b.dataset.l;start()});
+start();
+}
+</script>
+</body>
+</html>
